@@ -1,8 +1,14 @@
-# Dog collar size calculator and engraving preview
+# Dog collar size, width and pet ID tag tools
 
-A free dog collar size calculator, two-line pet engraving preview and material comparison for [DarkPawPet](https://darkpawpet.com/?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme).
+Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme) for comparing collars and planning legible ID text. No account or installation required.
 
-**[Find a collar size](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/) · [Preview engraving](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/pet-collar-engraving-preview.html) · [Compare materials](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-materials.html)**
+| What do you want to check? | Tool |
+| --- | --- |
+| Which sizes include my dog’s measurement? | [Size calculator and 15 breed examples](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/) |
+| How different are 5/8-inch and 3/4-inch straps? | [Width converter and printable comparison](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-width-guide.html) |
+| How will a name and number look on the collar? | [Buckle and plate preview](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/pet-collar-engraving-preview.html) |
+| Will a phone number look crowded on a small bone or a fish? | [Pet ID tag preview](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/pet-id-tag-engraving.html) |
+| Which styles have a matching leash? | [Collar materials and hardware](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-materials.html) |
 
 Try a 14-inch neck. The leather set chart includes both M and L, but L leaves just 0.56 cm to tighten. Choose **Preview engraving** beside a result to carry the style into the two-line mockup. You can also filter the materials by buckle or plate.
 
@@ -14,13 +20,17 @@ Try a 14-inch neck. The leather set chart includes both M and L, but L leaves ju
 - **Switch collars often?** Compare [an engraved collar with a separate ID tag](https://darkpawpet.com/blogs/pet-guides/engraved-dog-collar-vs-id-tag?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_id_guide).
 
 ## Run locally
-Open index.html in a browser. No build, server, dependencies or sign-in required. For GitHub Pages serve the folder containing index.html. Keep all three HTML files, tools.js and tools.css together. The original #size, #engrave and #compare links on the home page still work.
+Open index.html in a browser. No build, server, dependencies or sign-in required. For GitHub Pages serve the folder containing index.html. Keep all five HTML files, tools.js and tools.css together. The original #size, #engrave and #compare links on the home page still work.
 
 ## Example
 13.4 inches converts to 34.036 cm. That matches M in the leather set, S in velvet, M in vegan leather and S or M in plaid/denim. The standalone cowhide collar only specifies strap length.
 
 ## Data and privacy
-The products array in tools.js transcribes the linked store charts as of 2026-12-26. Each pair is an inclusive centimeter range. Verify the store charts before updating ranges and retest overlaps and endpoints. Update the example table and materials list alongside any product changes. The plaid chart starts at S. Previews are illustrative. No form data is stored by the app or added to links. Only the style key is passed to the preview. Store links carry static campaign labels. Forks should replace the brand, data and links with their own.
+The products array in tools.js transcribes the linked store charts as of 2026-12-27. Each pair is an inclusive centimeter range. Verify the store charts before updating ranges and retest overlaps and endpoints. Update the example table and materials list alongside any product changes. The plaid chart starts at S. Its breed examples apply only to that product and never change the calculator’s matches. Widths are in millimeters. A blank width or neck range means the product chart lacks that specification. The width guide compares nearby values from 10 to 35 mm, with ties shown together. Both conversion tools use 25.4 mm per inch.
+
+The ID tag options follow the six published sizes in two finishes. The drawings approximate the proportions. Choose the actual font on the product page. The two-line copy button places the entered name and number on the system clipboard only when requested. Clearing the form leaves the clipboard unchanged.
+
+Previews are illustrative. No form data is stored by the app or added to links. Only the style key is passed to the preview. Store links carry static campaign labels. Forks should replace the brand, data and links with their own.
 
 ## Tests
 Run python test.py from this directory with Python Playwright and Chromium installed. Set CHROMIUM to your browser executable or install the Playwright Chromium browser.

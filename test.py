@@ -55,6 +55,37 @@ with sync_playwright() as pw:
         for value, count in [("plate", 2), ("buckle", 3), ("all", 5)]:
             page.select_option("#filter", value)
             assert page.locator("#styles .item:visible").count() == count
+        page.click('[data-id="size"]')
+        page.select_option("#breed", label="Yorkshire Terrier (Yorkie)")
+        page.select_option("#unit", "cm")
+        page.fill("#measure", "24")
+        assert "doesn’t fit" in page.inner_text("#breedResult")
+        page.fill("#measure", "34")
+        assert "S (26–42 cm) or M (31–50 cm)" in page.inner_text("#breedResult")
+        assert "S strap · 15 mm" in page.inner_text("#matches")
+        page.click('[data-id="width"]')
+        page.click('[data-fraction="0.75"]')
+        assert "19.05 mm" in page.inner_text("#converted")
+        assert "0.95 mm wider" in page.inner_text("#widthMatches")
+        page.select_option("#strapUnit", "mm")
+        assert page.input_value("#strapWidth") == "19.05"
+        page.fill("#strapWidth", "19")
+        assert page.locator("#widthMatches h3").count() == 2
+        check_page(page)
+        page.click('[data-id="tags"]')
+        page.fill("#tagName", "Domi")
+        page.fill("#tagPhone", "202-555-0118")
+        for i in range(6):
+            page.select_option("#shape", index=i)
+            for finish in ("gold", "silver"):
+                page.select_option("#finish", finish)
+                assert page.get_attribute("#outline", "fill") == "url(#" + finish + ")"
+                assert page.text_content("#tagTop") == "Domi"
+                assert page.text_content("#tagBottom") == "202-555-0118"
+                assert not page.locator('a[href*="0118"],a[href*="Domi"]').count()
+        check_page(page)
+        page.click("#resetTag")
+        assert page.is_disabled("#copyTag") and not page.input_value("#tagPhone")
         for tab in ("size", "engrave", "compare"):
             page.goto(home + "#" + tab)
             page.wait_for_selector("#" + tab)

@@ -11,8 +11,8 @@
 <meta property="og:title" content="Dog collar size calculator | DarkPawPet">
 <meta property="og:description" content="Enter a neck measurement in inches or centimeters to compare four DarkPawPet size charts. See every match, including overlapping sizes.">
 <meta property="og:url" content="https://yongzhicheng492-cmyk.github.io/pet-collar-tools/">
-<link rel="stylesheet" href="tools.css">
-<script defer src="tools.js"></script>
+<link rel="stylesheet" href="tools.css?v=2">
+<script defer src="tools.js?v=2"></script>
 </head>
 <body>
 <header><strong>DarkPawPet</strong><a id="shop" href="https://darkpawpet.com/?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=header_size">Visit store ↗</a></header>
@@ -22,15 +22,40 @@
 <p class="intro">Enter a neck measurement in inches or centimeters to compare four DarkPawPet size charts. See every match, including overlapping sizes.</p>
 <nav aria-label="Tools">
 <a data-id="size" href="index.html" aria-current="page">Size finder</a>
+<a data-id="width" href="dog-collar-width-guide.html">Width</a>
 <a data-id="engrave" href="pet-collar-engraving-preview.html">Engraving</a>
+<a data-id="tags" href="pet-id-tag-engraving.html">ID tags</a>
 <a data-id="compare" href="dog-collar-materials.html">Materials</a>
 </nav>
 <section id="size"><div class="split"><div class="pane"><h2>Measure the neck</h2><p>Use a soft tape where the collar sits. Leave room for two flat fingers as you measure.</p>
 <label for="measure">Neck measurement</label><div class="row"><input id="measure" inputmode="decimal" type="number" min="0" step="any" placeholder="13.4"><select id="unit" aria-label="Units"><option>in</option><option>cm</option></select></div>
 <p><button id="sample">Try 13.4 inches</button></p><small>We use the centimeter charts. Rounded inch labels on product pages may differ.</small>
+<div id="by-breed">
+<label for="breed">Check a breed example (optional)</label>
+<select id="breed"><option value="">Plaid &amp; denim chart</option>
+<option value="M">Beagle</option>
+<option value="M">Boston Terrier</option>
+<option value="L">Boxer</option>
+<option value="S">Chihuahua</option>
+<option value="M">Corgi</option>
+<option value="M">French Bulldog</option>
+<option value="L">German Shepherd</option>
+<option value="L">Golden Retriever</option>
+<option value="L">Husky</option>
+<option value="L">Labrador</option>
+<option value="S">Miniature Dachshund</option>
+<option value="S">Pug</option>
+<option value="M">Shiba Inu</option>
+<option value="S">Shih Tzu</option>
+<option value="S">Yorkshire Terrier (Yorkie)</option>
+</select>
+<small id="breedResult" role="status">Use the measured neck size for your final choice.</small>
+</div>
 <details><summary>Why do two sizes fit?</summary><p>Adjustable ranges overlap. Compare the limits under each size. A measurement right at a limit leaves no room to adjust in that direction. Double-check the fit before use.</p></details><p class="guide">See <a href="https://darkpawpet.com/blogs/pet-guides/dog-collar-size-34-cm-neck?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_size">why a 34 cm neck can fit different sizes</a> across styles.</p></div>
 <div class="pane green"><div class="kicker">MATCHING SIZES</div><div id="matches" aria-live="polite"><noscript>Enable JavaScript for custom measurements or use the chart below.</noscript></div><p><small>The cowhide collar lists strap length only, so we leave it out of neck sizing.</small></p></div></div></section>
 <div class="notes">
+<h2>Dog collar size by breed or measurement?</h2>
+<p>Take a Yorkie with a 24 cm neck. The plaid chart lists Yorkies under S, but that size starts at 26 cm. The velvet XS range includes 24 cm. Use the <a href="#by-breed">breed examples</a> as a starting point, then check the actual numbers for each style.</p>
 <h2>Dog collar size chart in inches and cm</h2>
 <p>A 14-inch neck measures 35.56 cm. Both M and L fit the leather set chart, but L starts at 35 cm. That leaves only 0.56 cm to tighten it. M gives you 7.56 cm to tighten and 2.44 cm to loosen.</p>
 <table>
@@ -47,7 +72,7 @@
 <tr data-inches="24"><th scope="row">24 in<br>60.96 cm</th><td>2XL</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table>
 <p><small>A slash shows all matching sizes. A dash means the measurement falls outside that chart. Check the specific collar’s current size guide before choosing.</small></p>
-<p>Once you have a size, <a href="dog-collar-materials.html">compare the materials and hardware</a> to narrow down your options.</p>
+<p>Two sizes fit? <a href="dog-collar-width-guide.html">Compare strap widths</a> or <a href="dog-collar-materials.html">compare the materials and hardware</a>.</p>
 </div>
 </main>
 <footer>Based on DarkPawPet product charts · Dec 2026 · <a href="https://github.com/yongzhicheng492-cmyk/pet-collar-tools">Open source on GitHub</a></footer>

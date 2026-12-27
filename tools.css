@@ -64,3 +64,46 @@ tr[data-active]{background:#f4e6ca}
 }
 @media print{header,nav,button,.guide,footer,.preview{display:none}body{background:white;padding:0}section{border:0}.pane{padding:0 10px}table{break-inside:avoid}}
 [hidden]{display:none!important}
+
+nav{flex-wrap:wrap}
+nav a{flex:1 1 auto}
+#by-breed{margin:18px 0;scroll-margin-top:20px}
+#breedResult,#copied{display:block;margin-top:8px}
+.samples{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.samples button{padding:9px 11px;min-height:44px}
+button:disabled{opacity:.55;cursor:default;box-shadow:none}
+#copyTag:enabled{background:#183e35;color:white}
+#tagStage{padding:30px 12px;gap:9px}
+#tagArt{width:100%;max-width:410px;margin:auto auto 0;filter:drop-shadow(0 5px 5px #57380826)}
+#tagStage .kicker{margin-top:auto}
+#tagStage small:last-child{margin-bottom:auto;max-width:44ch;align-self:center}
+#crowded:empty{display:none}
+#manual{width:100%;font:inherit;padding:8px}
+#strapUnit{width:86px;flex-shrink:0}
+#widthMatches ul{padding-left:20px;line-height:1.8}
+#converted{font-weight:bold;font-variant-numeric:tabular-nums}
+#scale{display:none}
+#printGuide{margin-bottom:36px}
+.ruler{display:grid;grid-template-columns:62px 1fr 66px;align-items:center;gap:10px;margin:16px 0}
+.ruler span{height:calc(var(--mm)*2px);background:#cf9d77;border:1px solid #9c633d;border-radius:4px;position:relative}
+.ruler span:after{content:"";position:absolute;inset:4px 0;border-block:1px dashed #fff7db}
+#widthTable{font-size:16px}
+#widthTable th{width:49%}
+@media(max-width:700px){
+ nav{display:grid;grid-template-columns:repeat(6,1fr)}
+ nav a{grid-column:span 2;font-size:clamp(13px,3.5vw,16px)}
+ nav a:nth-last-child(-n+2){grid-column:span 3}
+ #tags .split{display:flex;flex-direction:column}
+ #tagStage{order:-1;gap:4px;padding:16px 6px}
+ #tagArt{max-width:280px}
+ #tagStage small{font-size:13px}
+ #widthTable{font-size:14px}
+}
+@media print{
+ body:has(#printGuide) main>*:not(.notes),body:has(#printGuide) .notes>*:not(#printGuide){display:none}
+ #printGuide{margin:0;break-inside:avoid}
+ #printGuide #scale{display:block;width:50mm;text-align:center;border-bottom:1pt solid black;margin:8mm 0}
+ .ruler{margin:5mm 0;grid-template-columns:22mm 80mm 24mm}
+ .ruler span{height:calc(var(--mm)*1mm);border:1pt solid black;border-radius:0}
+ .ruler span:after{display:none}
+}
