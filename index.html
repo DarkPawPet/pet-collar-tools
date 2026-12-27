@@ -12,8 +12,9 @@
 <meta property="og:title" content="Dog collar size calculator | DarkPawPet">
 <meta property="og:description" content="Enter a neck measurement in inches or centimeters to compare four DarkPawPet size charts. See every match, including overlapping sizes.">
 <meta property="og:url" content="https://yongzhicheng492-cmyk.github.io/pet-collar-tools/">
-<link rel="stylesheet" href="tools.css?v=3">
-<script defer src="tools.js?v=3"></script>
+<link rel="stylesheet" href="tools.css?v=4">
+<script defer src="tools.js?v=4"></script>
+<script defer src="cards.js?v=4"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -29,6 +30,8 @@
 <a data-id="engrave" href="pet-collar-engraving-preview.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4M4 16l4 4M13 20h8"/></svg><span>Engraving</span></a>
 <a data-id="tags" href="pet-id-tag-engraving.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h9l9 9-8 8-10-10Z"/><circle cx="8" cy="8.5" r="1.5"/></svg><span>ID tags</span></a>
 <a data-id="compare" href="dog-collar-materials.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Materials</span></a>
+<a data-id="breeds" href="dog-collar-size-by-breed.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 4 4 1 12l4 1 1 5q6 5 12 0l1-5 4-1-3-8-3 1Q12 2 7 5ZM7 5l-2 8M17 5l2 8M9 11v1m6-1v1m-4 3h2l-1 1z"/></svg><span>Breeds</span></a>
+<a data-id="colors" href="dog-collar-color-picker.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20c5 0-1-7 5-7 8 0 5-13-5-13Z"/><circle cx="7" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="17" cy="10" r="1"/></svg><span>Colors</span></a>
 </nav>
 <section id="size"><div class="split"><div class="pane"><h2>Measure the neck</h2><p>Use a soft tape where the collar sits. Leave room for two flat fingers as you measure.</p>
 <label for="measure">Neck measurement</label><div class="row"><input id="measure" inputmode="decimal" type="number" min="0" step="any" placeholder="13.4"><select id="unit" aria-label="Units"><option>in</option><option>cm</option></select></div>
@@ -52,7 +55,7 @@
 <option value="S">Shih Tzu</option>
 <option value="S">Yorkshire Terrier (Yorkie)</option>
 </select>
-<small id="breedResult" role="status">Use the measured neck size for your final choice.</small>
+<small id="breedResult" role="status">Use the measured neck size for your final choice.</small><p><a href="dog-collar-size-by-breed.html">Browse the breed chart →</a></p>
 </div>
 <details><summary>Why do two sizes fit?</summary><p>Adjustable ranges overlap. Compare the limits under each size. A measurement right at a limit leaves no room to adjust in that direction. Double-check the fit before use.</p></details><p class="guide">See <a href="https://darkpawpet.com/blogs/pet-guides/dog-collar-size-34-cm-neck?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_size">why a 34 cm neck can fit different sizes</a> across styles.</p></div>
 <div class="pane green"><div class="kicker">MATCHING SIZES</div><div id="sizeStart">
@@ -63,6 +66,9 @@
   <figure><button type="button" class="zoom " aria-label="Enlarge photo of Leather collar and leash set" aria-haspopup="dialog"><img class="" src="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-cowhide-dog-collar-leash-set-featured-v3.png?v=1797922157&amp;width=420" alt="Leather collar and leash set" decoding="async" ></button><figcaption>Leather · M</figcaption></figure>
   </div></div>
   <div id="matches" tabindex="-1" aria-live="polite"><noscript>Enable JavaScript for custom measurements or use the chart below.</noscript></div><p><small>The cowhide collar lists strap length only, so we leave it out of neck sizing.</small></p></div></div></section>
+<div id="shareBar" hidden><div><b>Keep your results</b><small id="privacy"></small></div>
+<div class="samples"><button id="saveCard">Save image</button><button id="shareCard">Share</button></div>
+<small role="status" id="shareStatus"></small><input id="shareUrl" readonly hidden aria-label="Tool link"></div>
 <div class="notes">
 <h2>Dog collar size by breed or measurement?</h2>
 <p>Take a Yorkie with a 24 cm neck. The plaid chart lists Yorkies under S, but that size starts at 26 cm. The velvet XS range includes 24 cm. Use the <a href="#by-breed">breed examples</a> as a starting point, then check the actual numbers for each style.</p>

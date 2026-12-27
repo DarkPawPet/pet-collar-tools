@@ -233,3 +233,67 @@ figure:has(.zoom[hidden]),.portraits:not(:has(img:not([hidden]))),.real:has(>.zo
  #styles .item:has(.thumb[hidden]){grid-template-columns:1fr}
  #styles .item:has(.thumb[hidden])>span{grid-column:1}
 }
+
+/* Fit and color guides */
+nav a{padding-inline:5px;gap:5px}
+@media(max-width:960px){
+ nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+ nav a{flex-direction:column;font-size:13px}
+}
+@media(max-width:700px){
+ nav{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:2px}
+ nav a:nth-child(n){grid-column:span 3;padding:6px 0;font-size:12px}
+ nav a:nth-child(n+5){grid-column:span 4}
+}
+#breedChart button{border:0;background:transparent;padding:8px 0;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:4px}
+#breedChart td:last-child{white-space:nowrap}
+.breedPanel{border-left:3px solid #ae784f;padding:10px 12px;background:#faf8f2;margin:14px 0}
+#breedPhoto,#colorProduct{padding:14px 0}
+#coats,#swatches{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:19px 0 22px}
+#swatches{grid-template-columns:repeat(3,1fr);margin-bottom:0}
+#colors button:not(.zoom){padding:10px 6px;display:flex;align-items:center;text-align:left;gap:8px;font-size:14px}
+#colors #swatches button{flex-direction:column;text-align:center}
+#colors i{display:block;width:27px;height:27px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px #10271825}
+#colors #swatches i{width:100%;height:32px;border-radius:6px}
+#colors button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #183e35;background:#eef3ea;border-color:#183e35;font-weight:600}
+#palette{text-align:center}
+#palette canvas{width:100%;max-width:360px;display:block;margin:auto}
+#palette h2{margin:6px 0}
+#colorProduct{border-top:1px solid #cad7c9;text-align:left;margin-top:16px}
+#colorProduct .thumb{width:60px}
+#colorProduct a{font-weight:bold}
+#colorProduct small,#shareBar small{display:block}
+#shareBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;padding:16px clamp(14px,3vw,32px);border:1px solid var(--line);border-radius:18px;margin-top:12px;background:#fffdf7}
+#shareBar .samples{margin:0}
+#shareBar .samples button{font-size:15px;padding-inline:16px}
+#saveCard{background:var(--ink);color:white}
+#shareStatus{flex-basis:100%}
+#shareBar #shareStatus:empty{display:none}
+@media(max-width:700px){
+ #colors h2{font-size:24px}
+ #colors button:not(.zoom){font-size:13px}
+ #coats{margin:12px 0}
+ #colors #swatches button{line-height:1.2}
+ #palette canvas{max-width:275px}
+ #palette{padding-top:13px}
+ #colors .pane p{font-size:14px}
+ #coats i{width:21px;height:21px}
+ #breedChart{font-size:14px}
+}
+@media print{#shareBar{display:none}}
+@media(max-width:700px){
+ #colors .split{display:grid;grid-template-columns:1fr}
+ #colors .pane{display:contents}
+ #colors .split>* >*{margin-inline:16px}
+ #colors .split h2{margin-top:16px;margin-bottom:2px}
+ #colors .split #coats{margin-top:6px}
+ #colors #palette .kicker{display:none}
+ #colors #coats button{padding:6px 8px;min-height:40px}
+ #colors #palette canvas{grid-row:4;width:100%;max-width:230px;margin:auto}
+ #colors .split h3{font-size:19px;text-align:center;margin-block:6px}
+ #colors .split #swatches{margin-block:8px 14px}
+ #colors #palette>div[aria-live]{background:#e9efe7;margin:0;padding:2px 14px 5px}
+ #colors #palette h2{margin-top:9px}
+ #colors #palette>small{padding-bottom:15px}
+ #colorProduct{border:0;margin-block:0}
+}

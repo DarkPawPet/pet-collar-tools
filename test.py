@@ -108,6 +108,51 @@ with sync_playwright() as pw:
         assert "30 × 30" in page.inner_text("#tagChoice")
         page.click("#resetTag")
         assert page.is_disabled("#copyTag") and not page.input_value("#tagPhone")
+        page.click('[data-id="breeds"]')
+        assert page.locator("#breedChart button").count() == 15
+        assert page.locator("#shareBar").is_hidden()
+        page.click("#sample")
+        assert "doesn’t fit" in page.inner_text("#breedResult")
+        assert "tighten 4 cm / loosen 6 cm" in page.inner_text("#matches")
+        assert page.locator("#matches a[href*='utm_content=breed_']").count() == 3
+        check_page(page)
+        page.fill("#measure","34")
+        page.click('[data-example="0"]')
+        assert "Beagle" in page.inner_text("#breedResult")
+        page.select_option("#breed",index=0)
+        assert page.locator("#matches .match").count() == 4
+        assert page.locator("#shareBar").is_visible()
+        page.click('[data-id="colors"]')
+        assert page.locator("#coats button").count() == 8
+        for coat in page.locator("#coats button").all():
+            coat.click()
+            for shade in page.locator("#swatches button").all():
+                shade.click()
+                assert shade.inner_text() in page.inner_text("#pairName")
+                assert shade.inner_text() in page.inner_text("#colorProduct")
+                assert 'utm_content=color_' in page.get_attribute("#colorProduct a","href")
+        check_page(page)
+        if width == 390:
+            with page.expect_download() as dl:
+                page.click("#saveCard")
+            png = dl.value.path().read_bytes()
+            assert png[:4] == bytes.fromhex("89504e47") and int.from_bytes(png[16:20],"big")==1000 and int.from_bytes(png[20:24],"big")==1500
+            page.add_init_script("""
+              window.shared = null
+              Object.defineProperty(navigator, 'share', { value: async data => {window.shared=data} })
+              Object.defineProperty(navigator, 'canShare', { value: data => !!data.files })
+            """)
+            page.reload()
+            page.click("#shareCard")
+            page.wait_for_function("window.shared !== null",timeout=3000)
+            assert page.evaluate("window.shared.files[0].type") == "image/png"
+            assert page.evaluate("window.shared.url") == page.get_attribute('link[rel=canonical]',"href")
+            for key, name, tel in [('tags','tagName','tagPhone'),('engrave','pet','phone')]:
+                page.click('[data-id="'+key+'"]')
+                initial = page.evaluate("makeCard(cardData()).toDataURL()")
+                page.fill('#'+name,"PRIVATE")
+                page.fill('#'+tel,"202-555-0115")
+                assert initial == page.evaluate("makeCard(cardData()).toDataURL()")
         for tab in ("size", "engrave", "compare"):
             page.goto(home + "#" + tab)
             page.wait_for_selector("#" + tab)

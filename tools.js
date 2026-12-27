@@ -35,9 +35,34 @@ if ($('size')) {
   const input = $('measure'), unit = $('unit'), box = $('matches')
   let cm
   const breed = $('breed')
+  const byBreed = $('size').hasAttribute('data-breed-page')
+  if (byBreed) {
+    const plaid = products.find(p => p.key === 'plaid')
+    $('breedPhoto').innerHTML = thumbnail(plaid) + '<span>Size examples for the plaid &amp; denim collar</span>'
+    for (const btn of document.querySelectorAll('[data-example]')) {
+      btn.onclick = () => {
+        breed.selectedIndex = Number(btn.dataset.example) + 1
+        compareBreed()
+        input.focus({preventScroll:true})
+        $('size').scrollIntoView()
+      }
+    }
+  }
   function compareBreed() {
     const result = $('breedResult')
     const plaid = products.find(p => p.key === 'plaid')
+    if (byBreed) {
+      const ix = plaid.sizes.indexOf(breed.value)
+      $('breedHeading').textContent = ix < 0 ? 'Use your measurement' :
+        breed.selectedOptions[0].text + ' · ' + breed.value
+      $('breedPhoto').hidden = ix < 0
+      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all four charts.' :
+        'The ' + breed.value + ' strap adjusts from ' + plaid.ranges[ix].join(' to ') +
+        ' cm (' + plaid.ranges[ix].map(x => (x/2.54).toFixed(1)).join('–') + ' in). Check your own dog before choosing.'
+      for (const btn of document.querySelectorAll('[data-example]')) {
+        btn.closest('tr').toggleAttribute('data-active',Number(btn.dataset.example) + 1 === breed.selectedIndex)
+      }
+    }
     if (!breed.value) {
       result.textContent = 'These examples apply only to the plaid and denim chart. Always measure first.'
       return
@@ -46,7 +71,7 @@ if ($('size')) {
     const [lo, hi] = plaid.ranges[index]
     const example = breed.selectedOptions[0].text + ' appears under ' + breed.value + ' (' + lo + '–' + hi + ' cm). '
     const hits = matchingSizes(plaid, cm)
-    let note = 'Enter your measurement above to check it.'
+    let note = 'Enter your measurement to check it.'
     if (cm > 0 && Number.isFinite(cm)) {
       note = hits.length ? 'Your measurement matches ' + hits.join(' or ') + '.'
         : 'Your measurement falls outside this style’s chart.'
@@ -73,12 +98,17 @@ if ($('size')) {
       const hits = matchingSizes(p, cm)
       if (hits.length) lines.push(`<div class="match">
         ${thumbnail(p)}<div>
-        <a href="${link(p,'size')}">${p.name} ↗</a>
+        <a href="${link(p,byBreed ? 'breed' : 'size')}">${p.name} ↗</a>
         <small>${hits.join(' · ')}</small>
         ${p.widths.length ? '<small>' + hits.map(hit => {
           const size = hit.split(' ')[0]
           return size + ' strap · ' + p.widths[p.sizes.indexOf(size)] + ' mm'
         }).join(' &nbsp; / &nbsp; ') + '</small>' : ''}
+        ${byBreed ? hits.map(hit => {
+          const label = hit.split(' ')[0]
+          const [lo, hi] = p.ranges[p.sizes.indexOf(label)]
+          return '<small>' + label + ' · tighten ' + +(cm-lo).toFixed(2) + ' cm / loosen ' + +(hi-cm).toFixed(2) + ' cm</small>'
+        }).join('') : ''}
         <a class="preview" href="pet-collar-engraving-preview.html#style-${p.key}" aria-label="Preview engraving on ${p.name}">Preview engraving →</a>
         </div>
       </div>`)
@@ -103,8 +133,9 @@ if ($('size')) {
     render()
   }
   $('sample').onclick = () => {
-    unit.value = 'in'
-    input.value = 13.4
+    if (byBreed) breed.selectedIndex = breed.options.length - 1
+    unit.value = byBreed ? 'cm' : 'in'
+    input.value = byBreed ? 24 : 13.4
     calculate()
   }
   calculate()
