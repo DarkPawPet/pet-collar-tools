@@ -1,9 +1,9 @@
 const products = [
-  {"name": "Leather walk set", "detail": "Leather · 5 ft leash", "metal": "Brass plate", "color": "#80452f", "url": "https://darkpawpet.com/products/personalized-genuine-leather-dog-collar-leash-set", "ranges": [[20, 28], [24, 32], [28, 38], [35, 45], [43, 55], [50, 62]], "key": "leather", "widths": [], "sizes": ["XS", "S", "M", "L", "XL", "2XL"]},
-  {"name": "Velvet walk set", "detail": "Padded velvet · 4 ft leash", "metal": "Buckle", "color": "#46645c", "url": "https://darkpawpet.com/products/personalized-velvet-pet-collar-leash-set-custom-engraved-for-cats-small-to-medium-dogs", "ranges": [[20, 30], [30, 40], [35, 50], [40, 60]], "key": "velvet", "widths": [15, 20, 20, 25], "sizes": ["XS", "S", "M", "L"]},
-  {"name": "Vegan leather", "detail": "PU · neoprene lining", "metal": "Steel plate", "color": "#be806c", "url": "https://darkpawpet.com/products/personalized-vegan-leather-pet-collar", "ranges": [[18, 27], [23, 32], [28, 37], [35, 45], [42, 55]], "key": "vegan", "widths": [15, 15, 20, 25, 25], "sizes": ["XS", "S", "M", "L", "XL"]},
-  {"name": "Plaid & denim", "detail": "Woven fabric · mesh lining", "metal": "Buckle", "color": "#425775", "url": "https://darkpawpet.com/products/personalized-plaid-denim-dog-collar-custom-engraved-quick-release-buckle-with-breathable-padded-mesh", "ranges": [[26, 42], [31, 50], [38, 60]], "key": "plaid", "widths": [15, 20, 20], "sizes": ["S", "M", "L"]},
-  {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [], "key": "cowhide", "widths": [15, 18, 23], "sizes": ["M", "L", "XL"]}
+  {"name": "Leather walk set", "detail": "Leather · 5 ft leash", "metal": "Brass plate", "color": "#80452f", "url": "https://darkpawpet.com/products/personalized-genuine-leather-dog-collar-leash-set", "ranges": [[20, 28], [24, 32], [28, 38], [35, 45], [43, 55], [50, 62]], "key": "leather", "widths": [], "sizes": ["XS", "S", "M", "L", "XL", "2XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-cowhide-dog-collar-leash-set-featured-v3.png?v=1797922157"},
+  {"name": "Velvet walk set", "detail": "Padded velvet · 4 ft leash", "metal": "Buckle", "color": "#46645c", "url": "https://darkpawpet.com/products/personalized-velvet-pet-collar-leash-set-custom-engraved-for-cats-small-to-medium-dogs", "ranges": [[20, 30], [30, 40], [35, 50], [40, 60]], "key": "velvet", "widths": [15, 20, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-velvet-pet-collar-leash-set-f3ede2-featured.png?v=1797821085"},
+  {"name": "Vegan leather", "detail": "PU · neoprene lining", "metal": "Steel plate", "color": "#be806c", "url": "https://darkpawpet.com/products/personalized-vegan-leather-pet-collar", "ranges": [[18, 27], [23, 32], [28, 37], [35, 45], [42, 55]], "key": "vegan", "widths": [15, 15, 20, 25, 25], "sizes": ["XS", "S", "M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-vegan-leather-pet-collar-featured-v2.png?v=1797921404"},
+  {"name": "Plaid & denim", "detail": "Woven fabric · mesh lining", "metal": "Buckle", "color": "#425775", "url": "https://darkpawpet.com/products/personalized-plaid-denim-dog-collar-custom-engraved-quick-release-buckle-with-breathable-padded-mesh", "ranges": [[26, 42], [31, 50], [38, 60]], "key": "plaid", "widths": [15, 20, 20], "sizes": ["S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-plaid-denim-pet-collar-f3ede2-featured.png?v=1797821092"},
+  {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [], "key": "cowhide", "widths": [15, 18, 23], "sizes": ["M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-genuine-leather-quick-release-dog-collar-f3ede2-featured.png?v=1797821092"}
 ]
 const $ = id => document.getElementById(id)
 const link = (p, source) => p.url + '?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=' + source + '_' + p.key
@@ -20,6 +20,13 @@ function matchingSizes(product, cm) {
     if (!Number.isFinite(cm) || cm < lo - 1e-9 || cm > hi + 1e-9) return []
     return [product.sizes[j] + ' (' + lo + '–' + hi + ' cm)']
   })
+}
+
+function thumbnail(product) {
+  const label = product.name.replaceAll('&', '&amp;')
+  return `<button type="button" class="zoom thumb" aria-haspopup="dialog" aria-label="Enlarge photo of ${label}">
+    <img src="${product.photo}&amp;width=240" alt="${label}" decoding="async">
+  </button>`
 }
 
 if ($('size')) {
@@ -52,17 +59,20 @@ if ($('size')) {
   breed.onchange = compareBreed
   function render() {
     compareBreed()
+    $('sizeStart').hidden = !!input.value || input.validity.badInput
+    $('jump').hidden = !$('sizeStart').hidden
     for (const row of document.querySelectorAll('[data-inches]')) {
       row.toggleAttribute('data-active', Math.abs(cm - Number(row.dataset.inches) * 2.54) < 1e-9)
     }
     if (!(cm > 0 && Number.isFinite(cm))) {
-      box.textContent = 'Enter a positive neck measurement to compare four size charts.'
+      box.textContent = $('sizeStart').hidden ? 'Enter a positive neck measurement.' : ''
       return
     }
     const lines = []
     for (const p of products) {
       const hits = matchingSizes(p, cm)
-      if (hits.length) lines.push(`<div>
+      if (hits.length) lines.push(`<div class="match">
+        ${thumbnail(p)}<div>
         <a href="${link(p,'size')}">${p.name} ↗</a>
         <small>${hits.join(' · ')}</small>
         ${p.widths.length ? '<small>' + hits.map(hit => {
@@ -70,6 +80,7 @@ if ($('size')) {
           return size + ' strap · ' + p.widths[p.sizes.indexOf(size)] + ' mm'
         }).join(' &nbsp; / &nbsp; ') + '</small>' : ''}
         <a class="preview" href="pet-collar-engraving-preview.html#style-${p.key}" aria-label="Preview engraving on ${p.name}">Preview engraving →</a>
+        </div>
       </div>`)
     }
     box.innerHTML = '<h3>' + Number(cm.toFixed(3)) + ' cm · ' + Number((cm/2.54).toFixed(3)) + ' in</h3>'
@@ -78,6 +89,13 @@ if ($('size')) {
   function calculate() {
     cm = input.valueAsNumber * (unit.value === 'in' ? 2.54 : 1)
     render()
+  }
+  $('jump').onclick = () => {
+    box.focus({preventScroll:true})
+    box.scrollIntoView({block:'start'})
+  }
+  input.onkeydown = event => {
+    if (event.key === 'Enter' && input.value) $('jump').click()
   }
   input.oninput = calculate
   unit.onchange = () => {
@@ -110,15 +128,24 @@ if ($('engrave')) {
     choice.selectedIndex = Math.max(0, products.findIndex(p => location.hash === '#style-' + p.key))
     preview()
   }
+  const productPhoto = $('stylePhoto')
   function preview(){
    const p=products[$('styleChoice').selectedIndex]
+   const url = p.photo + '&width=320'
+   if (productPhoto.src !== url) {
+     productPhoto.closest('button').hidden = false
+     productPhoto.src = url
+     productPhoto.alt = p.name
+     productPhoto.closest('button').setAttribute('aria-label', 'Enlarge photo of ' + p.name)
+     $('styleInfo').textContent = p.detail + ' · ' + p.metal
+   }
    $('order').hidden = false
    $('order').textContent = 'View ' + p.name.toLowerCase() + ' ↗'
    document.querySelector('.plate').classList.toggle('buckle', p.metal === 'Buckle')
    $('order').href=link(p,'engraving')
    $('place').textContent=p.name+' · '+p.metal
-   document.querySelector('.strap').style.background=p.color
-   document.querySelector('.plate').style.filter=p.metal==='Steel plate'?'grayscale(1)':''
+   document.querySelector('.strap').style.setProperty('--strap',p.color)
+   document.querySelector('.plate').classList.toggle('brushed',p.key === 'plaid')
    let tight=false
    for(const [id,key,base] of [['topLine','pet',32],['bottomLine','phone',22]]){
    const node=$(id)
@@ -151,7 +178,7 @@ if ($('width')) {
     const summary = $('converted'), box = $('widthMatches')
     if (!Number.isFinite(mm) || mm <= 0) {
       summary.textContent = 'Enter a positive width or try one of the examples.'
-      box.textContent = 'Compare the widths in the chart below.'
+      box.innerHTML = '<p>Try a width to see the closest styles.</p><div class="lineup">' + products.filter(p => p.widths.length).map(thumbnail).join('') + '</div>'
       return
     }
     summary.textContent = rounded(mm) + ' mm · ' + rounded(mm/10) + ' cm · ' + rounded(mm/25.4) + ' in'
@@ -164,7 +191,7 @@ if ($('width')) {
       const note = delta ? delta + ' mm ' + (w > mm ? 'wider' : 'narrower') : 'same width'
       const styles = products.filter(p => p.widths.includes(w)).map(p => {
         const sizes = p.sizes.filter((s,j) => p.widths[j] === w).join(' / ')
-        return '<li><a href="' + link(p,'width_result') + '">' + p.name + ' ↗</a> · ' + sizes + '</li>'
+        return '<li class="match">' + thumbnail(p) + '<div><a href="' + link(p,'width_result') + '">' + p.name + ' ↗</a> · ' + sizes + '</div></li>'
       })
       return '<h3>' + w + ' mm</h3><small>' + note + '</small><ul>' + styles.join('') + '</ul>'
     }).join('')
@@ -229,6 +256,7 @@ if ($('tags')) {
       if (scale < .72) tight = true
     }
     $('tagArt').setAttribute('aria-label',option.text + ', ' + finish.selectedOptions[0].text + ', ' + rows.join(' '))
+    $('tagChoice').textContent = finish.selectedOptions[0].text + ' · ' + option.text
     $('tagDimensions').textContent = w+' × '+h+' mm · '+(w/25.4).toFixed(2)+' × '+(h/25.4).toFixed(2)+' in'
     $('crowded').textContent = tight ? 'Text looks small. Compare a larger tag or a shorter name.' : (example ? 'Sample text' : '')
     manual.hidden = true
@@ -259,3 +287,38 @@ if ($('tags')) {
   }
   drawTag()
 }
+
+// Zoom only the public catalog photo. No user-entered text is sent to the CDN.
+const viewer = $('viewer')
+const enlarged = $('largePhoto')
+function photoUnavailable(img) {
+  if (img === enlarged) {
+    enlarged.hidden = true
+    $('photoError').hidden = false
+    return
+  }
+  const trigger = img.closest('.zoom')
+  if (trigger) trigger.hidden = true
+  else if (img.closest('.portraits')) img.hidden = true
+}
+document.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement) photoUnavailable(event.target)
+}, true)
+for (const img of document.images) {
+  if (img.hasAttribute('src') && img.complete && !img.naturalWidth) photoUnavailable(img)
+}
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('button.zoom')
+  if (!trigger) return
+  const img = trigger.querySelector('img')
+  const src = new URL(img.src)
+  src.searchParams.set('width', '1280')
+  $('photoCaption').textContent = img.alt
+  $('photoError').hidden = true
+  enlarged.hidden = false
+  enlarged.src = src.href
+  viewer.showModal()
+})
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close()
+})

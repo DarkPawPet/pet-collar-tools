@@ -1,6 +1,6 @@
 # Dog collar size, width and pet ID tag tools
 
-Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme) for comparing collars and planning legible ID text. No account or installation required.
+Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme) for comparing collars and planning legible ID text. No account or installation required. Select a product thumbnail for a larger view. The engraving preview also includes a photo of our Yorkie’s collars so you can compare real lettering with the sample layout.
 
 | What do you want to check? | Tool |
 | --- | --- |
@@ -35,4 +35,8 @@ Previews are illustrative. No form data is stored by the app or added to links. 
 ## Tests
 Run python test.py from this directory with Python Playwright and Chromium installed. Set CHROMIUM to your browser executable or install the Playwright Chromium browser.
 
-MIT license for code. Brand names and logos remain with their owners.
+## Photography
+
+Product and family photos load from the public DarkPawPet Shopify CDN. The calculator and previews work offline without those images. Neither the name nor phone number goes into a photo request. Update the image URLs in the HTML and product data when catalog photography changes.
+
+MIT license for code. The license excludes photography, brand names and logos. Replace those assets in forks.
