@@ -1,18 +1,18 @@
 # Dog collar size, color and pet ID tag tools
 
-[Open the free tools](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/) · [Try a collar color](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-color-picker.html) · [Find a breed](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-size-by-breed.html)
+[Open the free tools](https://darkpawpet.github.io/pet-collar-tools/) · [Try a collar color](https://darkpawpet.github.io/pet-collar-tools/dog-collar-color-picker.html) · [Find a breed](https://darkpawpet.github.io/pet-collar-tools/dog-collar-size-by-breed.html)
 
 Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme) for comparing collars and planning legible ID text. No account or installation required. Select a product thumbnail for a larger view. The engraving preview also includes a photo of our Yorkie’s collars so you can compare real lettering with the sample layout.
 
 | What do you want to check? | Tool |
 | --- | --- |
-| Which sizes include my dog’s measurement? | [Size calculator and 15 breed examples](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/) |
-| What size does the plaid chart suggest for a Yorkie? | [15 breeds and adjustment room](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-size-by-breed.html) |
-| Which collar colors suit my dog? | [8 coat colors and 24 pairings](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-color-picker.html) |
-| How different are 5/8-inch and 3/4-inch straps? | [Width converter and printable comparison](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-width-guide.html) |
-| How will a name and number look on the collar? | [Buckle and plate preview](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/pet-collar-engraving-preview.html) |
-| Will a phone number look crowded on a small bone or a fish? | [Pet ID tag preview](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/pet-id-tag-engraving.html) |
-| Which styles have a matching leash? | [Collar materials and hardware](https://yongzhicheng492-cmyk.github.io/pet-collar-tools/dog-collar-materials.html) |
+| Which sizes include my dog’s measurement? | [Size calculator and 15 breed examples](https://darkpawpet.github.io/pet-collar-tools/) |
+| What size does the plaid chart suggest for a Yorkie? | [15 breeds and adjustment room](https://darkpawpet.github.io/pet-collar-tools/dog-collar-size-by-breed.html) |
+| Which collar colors suit my dog? | [8 coat colors and 24 pairings](https://darkpawpet.github.io/pet-collar-tools/dog-collar-color-picker.html) |
+| How different are 5/8-inch and 3/4-inch straps? | [Width converter and printable comparison](https://darkpawpet.github.io/pet-collar-tools/dog-collar-width-guide.html) |
+| How will a name and number look on the collar? | [Buckle and plate preview](https://darkpawpet.github.io/pet-collar-tools/pet-collar-engraving-preview.html) |
+| Will a phone number look crowded on a small bone or a fish? | [Pet ID tag preview](https://darkpawpet.github.io/pet-collar-tools/pet-id-tag-engraving.html) |
+| Which styles have a matching leash? | [Collar materials and hardware](https://darkpawpet.github.io/pet-collar-tools/dog-collar-materials.html) |
 
 Try a 14-inch neck. The leather set chart includes both M and L, but L leaves just 0.56 cm to tighten. Choose **Preview engraving** beside a result to carry the style into the two-line mockup. You can also filter the materials by buckle or plate.
 
