@@ -1,0 +1,133 @@
+"""Browser checks for size charts, variant links and local-only photo tools."""
+import os
+from pathlib import Path
+from urllib.parse import urlsplit,parse_qs
+from xml.etree import ElementTree
+from playwright.sync_api import sync_playwright
+
+root = Path.cwd().as_uri() + '/'
+urls = {e.text for e in ElementTree.parse('sitemap.xml').findall('.//{*}loc')}
+assert len(urls)==len(list(Path.cwd().glob('*.html')))==10
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    p = b.new_page(viewport={'width':320,'height':850})
+    p.set_default_timeout(4000)
+    errors,requests=[],[]
+    p.on('pageerror',lambda e:errors.append(e))
+    p.route('https://**',lambda r:(requests.append(r.request.url),r.abort())[-1])
+    for file in Path.cwd().glob('*.html'):
+        p.goto(file.as_uri())
+        assert p.get_attribute('link[rel=canonical]','href') in urls
+        assert p.locator('nav a').count()==10 and p.locator('nav [aria-current]').count()==1
+        assert len(set(p.locator('nav a').evaluate_all('nodes=>nodes.map(a=>a.href)')))==10
+        assert p.locator('nav [aria-current]').get_attribute('href')==file.name
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for href in p.locator('a[href]').evaluate_all('links=>links.map(a=>a.getAttribute("href"))'):
+            url=urlsplit(href)
+            if not url.hostname and url.path: assert Path(url.path).is_file(),href
+    p.goto(root+'index.html')
+    p.select_option('#unit','cm')
+    p.fill('#measure','23.5')
+    assert 'Waterproof' not in p.inner_text('#matches')
+    p.fill('#measure','23')
+    p.click('a[href*="style=reflective&size=XS"]')
+    p.wait_for_selector('#buy')
+    assert p.input_value('#fit')=='XS'
+    p.select_option('#model','velvet')
+    assert p.is_hidden('#buy') and not p.get_attribute('#buy','href')
+    assert p.evaluate("""()=>{
+      const ids=new Set()
+      for(const [key,colors] of Object.entries(collarOptions)){
+        $('model').value=key
+        $('model').onchange()
+        for(const button of $('chips').children){
+          button.click()
+          for(const opt of Array.from($('fit').options).slice(1)){
+            $('fit').value=opt.value
+            $('fit').onchange()
+            const u=new URL($('buy').href), id=u.searchParams.get('variant')
+            if(id!==colors[button.title][opt.value] || u.origin+u.pathname!==products.find(x=>x.key===key).url)throw Error('Wrong variant')
+            ids.add(id)
+          }
+        }
+      }
+      return ids.size
+    }""")==127
+    img=p.locator('#portrait').screenshot()
+    fixture={'name':'private.png','mimeType':'image/png','buffer':img}
+    p.set_input_files('#file',fixture)
+    p.wait_for_selector('#adjust')
+    before=p.evaluate("$('portrait').toDataURL()")
+    p.locator('#portrait').click(position={'x':50,'y':65})
+    assert before!=p.evaluate("$('portrait').toDataURL()")
+    with p.expect_download() as dl:p.click('#download')
+    assert dl.value.path().read_bytes().startswith(b'\x89PNG')
+    p.click('#clear')
+    assert p.is_hidden('#adjust')
+    p.goto(root+'dog-harness-size-calculator.html')
+    p.click('#example')
+    assert p.locator('.hMatch').count()==4
+    assert p.locator('.hMatch').first.locator('a').count()==1
+    p.select_option('#units','in')
+    assert p.locator('.hMatch').count()==4
+    p.select_option('#units','cm')
+    p.fill('#neck','')
+    assert p.locator('.hMatch').first.locator('a').count()==2
+    p.fill('#neck','80')
+    assert p.locator('.hMatch').count()==1 and 'Chest only' in p.inner_text('#results')
+    assert p.evaluate("""()=>{
+      const ids=new Set()
+      for(const product of Object.values(harnessOptions)){
+        for(const [s,[lo,hi,x,y]] of Object.entries(product.sizes)){
+          for(const [c,n] of [[lo,x],[hi,y]]){
+            $('chest').value=c
+            $('chest').oninput()
+            $('neck').value=n||''
+            $('neck').oninput()
+            const row=Array.from(document.querySelectorAll('.hMatch')).find(el=>el.querySelector('b').textContent===product.name)
+            const select=row.querySelector('select')
+            for(const [color,options] of Object.entries(product.rows)){
+              select.value=color
+              select.onchange()
+              const u=new URL(row.querySelector('[data-size="'+s+'"]').href)
+              const id=u.searchParams.get('variant')
+              if(id!==options[s] || u.origin+u.pathname!==product.url)throw Error('Wrong harness')
+              ids.add(id)
+            }
+          }
+        }
+      }
+      return ids.size
+    }""")==68
+    p.goto(root+'pet-id-tag-engraving.html')
+    p.fill('#tagName','PRIVATE')
+    assert p.evaluate("""()=>{
+      const ids=new Set()
+      for(const o of $('shape').options)for(const f of $('finish').options)for(const font of $('lettering').options){
+        $('shape').selectedIndex=o.index
+        $('finish').value=f.value
+        $('lettering').value=font.value
+        $('lettering').onchange()
+        const u=new URL($('tagOrder').href),id=u.searchParams.get('variant')
+        const key=Object.keys(tagOptions.designs).find(k=>tagOptions.designs[k][font.value]===id)
+        if(!key.toLowerCase().startsWith(f.value)||!key.endsWith(o.dataset.w+' x '+o.dataset.h+' mm')||u.href.includes('PRIVATE'))throw Error('Tag mismatch')
+        ids.add(id)
+      }
+      return ids.size
+    }""")==144
+    p.goto(root+'lost-pet-poster-maker.html')
+    assert p.is_disabled('#save')
+    p.set_input_files('#file',fixture)
+    for k,v in [('where','Oak St'),('when','May 8'),('contact','202-555-0108')]:p.fill('#'+k,v)
+    with p.expect_download() as dl:p.click('#save')
+    png=dl.value.path().read_bytes()
+    assert int.from_bytes(png[16:20],'big')==1500 and int.from_bytes(png[20:24],'big')==2000
+    p.emulate_media(media='print')
+    assert p.is_visible('#flyer') and not p.is_visible('#details')
+    p.emulate_media(media='screen')
+    p.click('#clear')
+    assert not p.input_value('#contact') and p.is_disabled('#save')
+    assert not errors,errors
+    assert all(u.startswith('https://cdn.shopify.com/') and 'private' not in u.lower() and '0108' not in u for u in requests)
+    b.close()
+print('10 pages, 339 selectable variants, boundary checks, local photo and poster exports passed')

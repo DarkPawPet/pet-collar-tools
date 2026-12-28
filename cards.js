@@ -1,5 +1,6 @@
 // Color names match the store options. Illustration tones are approximate.
 const shades = {
+  Black:'#302c2c',Orange:'#e87232',Lilac:'#b5a0d4','Mint Green':'#82cbb0',
   'Lake Blue':'#207e90','Gray Blue':'#758fa3','Light Blue':'#93cae7',
   Blue:'#3553a2',Purple:'#8851a1',Pink:'#e7a6ad',Green:'#27614f',
   Grey:'#888a89',White:'#fffdf5',Red:'#c43b40',Brown:'#86502e',Bronze:'#bb804e'
@@ -109,6 +110,8 @@ if($('colors')){
     $('pairName').textContent=color+' on '+coat[0].toLowerCase()+' fur'
     $('pairReason').textContent=reasons[color]
     $('colorProduct').innerHTML=thumbnail(p)+'<div><a href="'+link(p,'color_'+color.toLowerCase().replace(' ','_'))+'">View '+p.name.toLowerCase()+' ↗</a><small>Choose '+color+' on the product page.</small></div>'
+    $('tryShade').href='dog-collar-try-on.html?style='+p.key+'&color='+encodeURIComponent(color)
+    $('tryShade').textContent='Try '+color+' on your photo →'
     Array.from($('swatches').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))
   }
   function changeCoat(i) {
@@ -190,6 +193,7 @@ function makeCard([title,rows]) {
   text('Find your collar at darkpawpet.com',1445,42,500,'center',870,'white','Georgia')
   return card
 }
+if ($("shareBar")) {
 const bar=$('shareBar'), share=$('shareCard'), statusLine=$('shareStatus')
 const canonical=document.querySelector('link[rel="canonical"]').href
 const canShare=typeof navigator.share==='function'
@@ -242,4 +246,5 @@ share.onclick=async()=>{
     $('shareUrl').select()
     statusLine.textContent='Copy this tool link.'
   }
+}
 }

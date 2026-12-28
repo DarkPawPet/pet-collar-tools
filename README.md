@@ -1,4 +1,4 @@
-# Dog collar size, color and pet ID tag tools
+# Dog collar, harness and pet ID tools
 
 [Open the free tools](https://darkpawpet.github.io/pet-collar-tools/) · [Try a collar color](https://darkpawpet.github.io/pet-collar-tools/dog-collar-color-picker.html) · [Find a breed](https://darkpawpet.github.io/pet-collar-tools/dog-collar-size-by-breed.html)
 
@@ -6,41 +6,46 @@ Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=p
 
 | What do you want to check? | Tool |
 | --- | --- |
+| What would a different collar color look like on my dog? | [Virtual collar try-on with a photo](https://darkpawpet.github.io/pet-collar-tools/dog-collar-try-on.html) |
+| Does the harness fit both chest and neck? | [Harness calculator for four styles](https://darkpawpet.github.io/pet-collar-tools/dog-harness-size-calculator.html) |
+| How do I make a missing dog or cat flyer? | [Lost pet poster maker](https://darkpawpet.github.io/pet-collar-tools/lost-pet-poster-maker.html) |
 | Which sizes include my dog’s measurement? | [Size calculator and 15 breed examples](https://darkpawpet.github.io/pet-collar-tools/) |
 | What size does the plaid chart suggest for a Yorkie? | [15 breeds and adjustment room](https://darkpawpet.github.io/pet-collar-tools/dog-collar-size-by-breed.html) |
 | Which collar colors suit my dog? | [8 coat colors and 24 pairings](https://darkpawpet.github.io/pet-collar-tools/dog-collar-color-picker.html) |
 | How different are 5/8-inch and 3/4-inch straps? | [Width converter and printable comparison](https://darkpawpet.github.io/pet-collar-tools/dog-collar-width-guide.html) |
-| How will a name and number look on the collar? | [Buckle and plate preview](https://darkpawpet.github.io/pet-collar-tools/pet-collar-engraving-preview.html) |
+| How will a name and number look on the collar? | [Buckle, plate and reflective strip preview](https://darkpawpet.github.io/pet-collar-tools/pet-collar-engraving-preview.html) |
 | Will a phone number look crowded on a small bone or a fish? | [Pet ID tag preview](https://darkpawpet.github.io/pet-collar-tools/pet-id-tag-engraving.html) |
 | Which styles have a matching leash? | [Collar materials and hardware](https://darkpawpet.github.io/pet-collar-tools/dog-collar-materials.html) |
 
-Try a 14-inch neck. The leather set chart includes both M and L, but L leaves just 0.56 cm to tighten. Choose **Preview engraving** beside a result to carry the style into the two-line mockup. You can also filter the materials by buckle or plate.
+Try a 14-inch neck. The leather set chart includes both M and L, but L leaves just 0.56 cm to tighten. Choose **Preview engraving** beside a result to carry the style into the mockup. The waterproof collar uses one line on reflective PVC. Use **Try in color** to carry a chart size into the photo tool.
 
 ## Choosing a collar
 
 - **Between sizes?** Follow [the 34 cm sizing example](https://darkpawpet.com/blogs/pet-guides/dog-collar-size-34-cm-neck?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_size) to see how the same measurement fits different styles.
 - **Short on space?** Check [what to engrave on a dog collar](https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_engraving) before trying the two-line preview.
-- **Choosing a material?** Compare [genuine leather and vegan leather](https://darkpawpet.com/blogs/pet-guides/genuine-leather-vs-vegan-leather-dog-collars?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_materials) alongside the five styles in the tool.
+- **Choosing a material?** Compare [genuine leather and vegan leather](https://darkpawpet.com/blogs/pet-guides/genuine-leather-vs-vegan-leather-dog-collars?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_materials) alongside the six styles in the tool.
 - **Switch collars often?** Compare [an engraved collar with a separate ID tag](https://darkpawpet.com/blogs/pet-guides/engraved-dog-collar-vs-id-tag?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_id_guide).
 
 ## Run locally
-Open index.html in a browser. No build, server, dependencies or sign-in required. For GitHub Pages serve the folder containing index.html. Keep all seven HTML files, tools.js, cards.js and tools.css together. Replace the Search Console ownership tag in index.html when hosting your own copy. The original #size, #engrave and #compare links on the home page still work.
+Open index.html in a browser. No build, server, dependencies or sign-in required. For GitHub Pages serve the folder containing index.html. Keep all ten HTML pages, JS files and tools.css together. Replace the Search Console ownership tag in index.html when hosting your own copy. The original #size, #engrave and #compare links on the home page still work.
 
 ## Example
-13.4 inches converts to 34.036 cm. That matches M in the leather set, S in velvet, M in vegan leather and S or M in plaid/denim. The standalone cowhide collar only specifies strap length.
+13.4 inches converts to 34.036 cm. That matches M in the leather set, S in velvet, M in vegan leather S or M in plaid/denim and M in reflective PVC. The standalone cowhide collar only specifies strap length.
 
 ## Data and privacy
-The products array in tools.js transcribes the linked store charts as of 2026-12-27. Each pair is an inclusive centimeter range. Verify the store charts before updating ranges and retest overlaps and endpoints. Update the example table and materials list alongside any product changes. The plaid chart starts at S. Its breed examples apply only to that product and never change the calculator’s matches. Widths are in millimeters. A blank width or neck range means the product chart lacks that specification. The width guide compares nearby values from 10 to 35 mm, with ties shown together. Both conversion tools use 25.4 mm per inch.
+The products array in tools.js transcribes the linked store charts as of 2026-12-28. Each pair is an inclusive centimeter range. Verify the store charts before updating ranges and retest overlaps and endpoints. Update the example table and materials list alongside any product changes. The plaid chart starts at S. Its breed examples apply only to that product and never change the calculator’s matches. Widths are in millimeters. A blank width or neck range means the product chart lacks that specification. The width guide compares nearby values from 10 to 35 mm, with ties shown together. Both conversion tools use 25.4 mm per inch.
 
-The ID tag options follow the six published sizes in two finishes. The drawings approximate the proportions. Choose the actual font on the product page. The two-line copy button places the entered name and number on the system clipboard only when requested. Clearing the form leaves the clipboard unchanged.
+The ID tag options follow the six published sizes in two finishes. The drawings approximate the proportions. The preview uses a sample font. The design number selects the corresponding option at the store. The two-line copy button places the entered name and number on the system clipboard only when requested. Clearing the form leaves the clipboard unchanged.
 
-Previews are illustrative. No form data is stored by the app or added to links. Only the style key is passed to the preview. Store links carry static campaign labels. Forks should replace the brand, data and links with their own.
+Previews are illustrative. Photos, contact details, engraving text and body measurements stay out of links. The app uses no persistent storage. Internal links may contain the selected style, color or size. The photo tool draws a movable color band, not a fit prediction. Saved try-on images include the photo. Saved or printed flyers include the photo and all details shown. Both tools process images locally.
+
+The collar, harness and tag option files are static snapshots of storefront variants. Update these if the catalog changes. Check the live product page for stock, engraving and final fit. Referral links use pet_collar_tools / referral and the collar_guide campaign with tool-specific content labels. No engraving is submitted automatically. Forks should replace the brand, data and links with their own.
 
 ## Result cards
-Save a 1000 × 1500 PNG locally. The device share sheet can send the card with the tool URL if supported. Otherwise copy the canonical link and attach the image separately. Size cards include the measurement. Engraving and ID tag cards include only style details and omit both lines of personal text. Color suggestions use illustrated approximations of velvet and vegan leather options. Select color and size on the product page.
+Save a 1000 × 1500 PNG locally. The device share sheet can send the card with the tool URL if supported. Otherwise copy the canonical link and attach the image separately. Size cards include the measurement. Engraving and ID tag cards include only style details and omit both lines of personal text. Color suggestions use illustrated approximations of velvet and vegan leather options. The try-on tool can open a specific color and size.
 
 ## Tests
-Run python test.py from this directory with Python Playwright and Chromium installed. Set CHROMIUM to your browser executable or install the Playwright Chromium browser.
+Run python test.py and python test_paths.py from this directory with Python Playwright and Chromium installed. Set CHROMIUM to your browser executable or install the Playwright Chromium browser.
 
 ## Photography
 

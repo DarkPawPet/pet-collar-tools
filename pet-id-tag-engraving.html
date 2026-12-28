@@ -11,9 +11,10 @@
 <meta property="og:title" content="Pet ID tag engraving preview | DarkPawPet">
 <meta property="og:description" content="Plan two lines for a dog or cat ID tag. Compare six sizes in silver or gold tones, then copy your pet’s name and phone number.">
 <meta property="og:url" content="https://darkpawpet.github.io/pet-collar-tools/pet-id-tag-engraving.html">
-<link rel="stylesheet" href="tools.css?v=4">
-<script defer src="tools.js?v=4"></script>
-<script defer src="cards.js?v=4"></script>
+<link rel="stylesheet" href="tools.css?v=5">
+<script defer src="tagOptions.js?v=5"></script>
+<script defer src="tools.js?v=5"></script>
+<script defer src="cards.js?v=5"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/pet-id-tags-gold-silver-shape-selection.png?v=1798202079&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -31,6 +32,9 @@
 <a data-id="compare" href="dog-collar-materials.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Materials</span></a>
 <a data-id="breeds" href="dog-collar-size-by-breed.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 4 4 1 12l4 1 1 5q6 5 12 0l1-5 4-1-3-8-3 1Q12 2 7 5ZM7 5l-2 8M17 5l2 8M9 11v1m6-1v1m-4 3h2l-1 1z"/></svg><span>Breeds</span></a>
 <a data-id="colors" href="dog-collar-color-picker.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20c5 0-1-7 5-7 8 0 5-13-5-13Z"/><circle cx="7" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="17" cy="10" r="1"/></svg><span>Colors</span></a>
+<a data-id="tryon" href="dog-collar-try-on.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h4l2-3h6l2 3h4v15H3z M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg><span>Try on</span></a>
+<a data-id="harness" href="dog-harness-size-calculator.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h5l3 7 3-7h5l-4 11v6H8v-6z M8 15h8"/></svg><span>Harness</span></a>
+<a data-id="poster" href="lost-pet-poster-maker.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 2h16v20H4z M8 6h8 M8 18h8 M14.5 11a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M14 13l2 2"/></svg><span>Lost pet</span></a>
 </nav>
 
 <section id="tags"><div class="split">
@@ -46,13 +50,16 @@
 <option data-shape="cat" data-w="30" data-h="30">Cat head · 30 × 30 mm</option>
 </select>
 <label for="finish">Finish</label><select id="finish"><option value="silver">Silver tone</option><option value="gold">Gold tone</option></select>
+<label for="lettering">Lettering number from the product photo</label>
+<select id="lettering"><option>#1</option><option>#2</option><option>#3</option><option>#4</option><option>#5</option><option>#6</option><option>#7</option><option>#8</option><option>#9</option><option>#10</option><option>#11</option><option>#12</option></select>
+<small>See the <a href="#fontPhoto">numbered designs</a>. The preview uses one sample font.</small>
 <label for="tagName">Pet name</label><input id="tagName" autocomplete="off" placeholder="Shining">
 <label for="tagPhone">Contact phone</label><input id="tagPhone" type="tel" autocomplete="off" placeholder="202-555-0146">
 <div class="samples"><button id="copyTag" disabled>Copy both lines</button><button id="resetTag">Clear</button></div>
 <small id="copied" role="status">Enter both lines to copy. Your text stays on this page unless you copy it.</small>
 <textarea id="manual" readonly aria-label="Text to copy" hidden></textarea>
   <div class="tag-next"><small id="tagChoice"></small>
-  <a class="cta" href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tag_editor">See tag options in store ↗</a>
+  <a class="cta" id="tagOrder" href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tag_editor">See tag options in store ↗</a>
   <small>Select the shape and finish again, then enter your text.</small></div>
 </div>
 <div class="stage" id="tagStage">
@@ -69,12 +76,15 @@
 </svg>
 <b id="tagDimensions"></b>
 <small id="crowded" role="status"></small>
-<small>Illustration only. Select one of 12 engraving styles on the product page. The final font and spacing may differ.</small>
+<small>Illustration only. Check the selected design on the product page. The final font and spacing may differ.</small>
 </div></div></section>
+<div class="notes"><h2>Need room for a short message?</h2>
+<p>The <a href="https://darkpawpet.com/products/personalized-antique-bronze-paw-print-dog-id-tag?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tags_bronze&amp;variant=68937715122266">30 mm bronze-tone paw tag ↗</a> has a name ribbon on the front and space for a number and a short message on the back. The preview above is for the single-face layouts.</p>
+<p>Making a notice for a missing pet? <a href="lost-pet-poster-maker.html">Create a printable poster</a>.</p></div>
 <div id="shareBar" hidden><div><b>Keep your results</b><small id="privacy"></small></div>
 <div class="samples"><button id="saveCard">Save image</button><button id="shareCard">Share</button></div>
 <small role="status" id="shareStatus"></small><input id="shareUrl" readonly hidden aria-label="Tool link"></div>
-<aside class="real tagPhotos">
+<aside id="fontPhoto" class="real tagPhotos">
   <div class="pair"><button type="button" class="zoom " aria-label="Enlarge photo of The silver and gold tag options" aria-haspopup="dialog"><img class="" src="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/pet-id-tags-gold-silver-shape-selection.png?v=1798202079&amp;width=500" alt="The silver and gold tag options" decoding="async" loading="lazy"></button><button type="button" class="zoom " aria-label="Enlarge photo of The twelve numbered engraving styles" aria-haspopup="dialog"><img class="" src="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/personalized-pet-id-tags-12-engraving-styles.png?v=1798202084&amp;width=500" alt="The twelve numbered engraving styles" decoding="async" loading="lazy"></button></div>
   <div><div class="kicker">PRODUCT PHOTOS</div><h2>Compare the actual designs</h2><p>Open the photos to see the shapes and the 12 numbered lettering styles. The preview above uses a single sample font.</p></div></aside>
   <div class="notes">

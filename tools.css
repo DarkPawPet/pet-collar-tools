@@ -297,3 +297,63 @@ nav a{padding-inline:5px;gap:5px}
  #colors #palette>small{padding-bottom:15px}
  #colorProduct{border:0;margin-block:0}
 }
+
+/* Ten tools, in reading order at every screen width */
+nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+nav a:nth-child(n){grid-column:auto;flex-direction:column;font-size:14px;padding:8px 1px}
+.chartScroll{overflow-x:auto}
+.chartScroll table{min-width:390px}
+.tryLinks{display:flex;gap:4px 14px;flex-wrap:wrap}
+.tryLinks a{font-size:14px;padding:5px 0}
+#engrave .plate.strip{box-shadow:none;border-radius:0;max-width:none;width:100%;padding:0 14%;background:linear-gradient(#aaa,#f8f8f8,#bababa);color:#222}
+.plate.strip::before,.plate.strip::after{display:none}
+.lineup{flex-wrap:wrap}
+.lineup .thumb{width:calc(20% - 7px)}
+.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default;box-shadow:none}
+#poster small,#studio small,.hMatch small,#harness small{display:block;line-height:1.5;margin-top:7px}
+#portrait,#flyer{width:100%;height:auto;display:block;border-radius:12px;margin:12px auto}
+#portrait{max-height:none}
+#portrait[style*="none"]{cursor:move}
+#studio .row{justify-content:flex-start;flex-wrap:wrap;gap:7px}
+#studio button,#poster button{font-size:14px;padding:10px;min-height:44px}
+#chips{display:flex;gap:6px;flex-wrap:wrap}
+#chips button{display:grid;place-items:center;width:46px;height:46px;padding:4px;border-radius:50%;border:2px solid transparent}
+#chips button:before{content:"";width:32px;height:32px;background:var(--shade);border-radius:50%;box-shadow:inset 0 0 0 1px #2222}
+#chips button[aria-pressed=true]{border-color:var(--ink)}
+#chosen{font-weight:600}
+#refPhoto .thumb,#results .thumb{padding:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+.controls label{margin:0}
+.controls input{padding:0;height:32px;margin:0;accent-color:var(--ink)}
+.hMatch{border-top:1px solid #bbcdbe;padding-block:15px}
+.hMatch select{padding:9px 12px;margin:9px 0 2px}
+.hMatch a{display:inline-block;padding:7px 0;font-weight:bold}
+#results h3{line-height:1.2}
+#flyer{max-width:425px;box-shadow:0 3px 12px #0a261416;border-radius:0}
+#poster .green{align-self:stretch}
+@media(max-width:930px){
+ nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ nav a:nth-child(n){font-size:13px}
+}
+@media(max-width:540px){
+ nav a:nth-child(n){font-size:clamp(10px,3.1vw,13px);padding-block:6px}
+ #studio .pane,#poster .pane{padding:15px}
+ #studio button,#poster button{padding:9px}
+ #studio #chips button{padding:4px}
+ .lineup .thumb{min-width:0}
+}
+@media print{
+ body:has(#poster){padding:0;margin:0;background:white}
+ body:has(#poster) main>:not(#poster),body:has(#poster) footer,#poster .pane:first-child,#poster .green>:not(#flyer){display:none}
+ body:has(#poster) main,#poster,#poster .split,#poster .green{display:block;padding:0;margin:0;border:none;background:white;box-shadow:none}
+ #poster #flyer{width:auto;height:94vh;max-width:100%;object-fit:contain;box-shadow:none;margin:0 auto}
+}
+.seam:has(.strip){padding:8px 0;border:0}
+
+#chips{margin:8px 0 18px}
+#chips button{background:white}
+#portrait,#flyer{display:block}
+#studio #refPhoto:has(.thumb[hidden]){margin-block:6px}
+#studio #chosen{font-size:15px}
+#studio .row button{flex:1 1 auto}

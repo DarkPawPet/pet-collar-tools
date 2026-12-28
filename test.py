@@ -4,7 +4,7 @@ from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
 
 home = Path("index.html").resolve().as_uri()
-keys = ["leather", "velvet", "vegan", "plaid", "cowhide"]
+keys = ["leather", "velvet", "vegan", "plaid", "cowhide", "reflective"]
 
 
 def check_page(page):
@@ -38,8 +38,8 @@ with sync_playwright() as pw:
         page.click("#sample")
         check_page(page)
         assert page.locator("#sizeStart").is_hidden()
-        assert page.locator("#matches .preview").count() == 4
-        assert page.locator("#matches .thumb").count() == 4
+        assert page.locator("#matches .preview").count() == 5
+        assert page.locator("#matches .thumb").count() == 5
         page.locator("#matches .thumb").nth(1).click()
         assert page.locator("#viewer").is_visible()
         assert "velvet" in page.get_attribute("#largePhoto", "src")
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         assert "S (26–42 cm) · M (31–50 cm)" in page.inner_text("#matches")
         page.select_option("#unit", "cm")
         assert page.input_value("#measure") == "34.036"
-        for n, count in [(18, 1), (62, 1), (63, 0), (0, 0), (30, 4)]:
+        for n, count in [(15, 1), (18, 2), (62, 1), (63, 0), (0, 0), (30, 5)]:
             page.fill("#measure", str(n))
             assert page.locator("#matches a[href*='/products/']").count() == count
         page.click("#sample")
@@ -70,8 +70,8 @@ with sync_playwright() as pw:
         page.click('[data-id="compare"]')
         page.wait_for_selector("#compare")
         check_page(page)
-        assert page.locator("#styles .thumb").count() == 5
-        for value, count in [("plate", 2), ("buckle", 3), ("all", 5)]:
+        assert page.locator("#styles .thumb").count() == 6
+        for value, count in [("plate", 2), ("buckle", 3), ("strip", 1), ("all", 6)]:
             page.select_option("#filter", value)
             assert page.locator("#styles .item:visible").count() == count
         page.click('[data-id="size"]')
@@ -114,13 +114,13 @@ with sync_playwright() as pw:
         page.click("#sample")
         assert "doesn’t fit" in page.inner_text("#breedResult")
         assert "tighten 4 cm / loosen 6 cm" in page.inner_text("#matches")
-        assert page.locator("#matches a[href*='utm_content=breed_']").count() == 3
+        assert page.locator("#matches a[href*='utm_content=breed_']").count() == 4
         check_page(page)
         page.fill("#measure","34")
         page.click('[data-example="0"]')
         assert "Beagle" in page.inner_text("#breedResult")
         page.select_option("#breed",index=0)
-        assert page.locator("#matches .match").count() == 4
+        assert page.locator("#matches .match").count() == 5
         assert page.locator("#shareBar").is_visible()
         page.click('[data-id="colors"]')
         assert page.locator("#coats button").count() == 8
@@ -149,6 +149,7 @@ with sync_playwright() as pw:
             assert page.evaluate("window.shared.url") == page.get_attribute('link[rel=canonical]',"href")
             for key, name, tel in [('tags','tagName','tagPhone'),('engrave','pet','phone')]:
                 page.click('[data-id="'+key+'"]')
+                page.wait_for_function("!!window.makeCard")
                 initial = page.evaluate("makeCard(cardData()).toDataURL()")
                 page.fill('#'+name,"PRIVATE")
                 page.fill('#'+tel,"202-555-0115")
@@ -160,7 +161,7 @@ with sync_playwright() as pw:
         page.route("https://cdn.shopify.com/**", lambda route: route.abort())
         page.goto(home)
         page.click("#sample")
-        assert page.locator("#matches .preview").count() == 4
+        assert page.locator("#matches .preview").count() == 5
         check_page(page)
         assert not errors, errors
         page.close()

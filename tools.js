@@ -3,7 +3,8 @@ const products = [
   {"name": "Velvet walk set", "detail": "Padded velvet · 4 ft leash", "metal": "Buckle", "color": "#46645c", "url": "https://darkpawpet.com/products/personalized-velvet-pet-collar-leash-set-custom-engraved-for-cats-small-to-medium-dogs", "ranges": [[20, 30], [30, 40], [35, 50], [40, 60]], "key": "velvet", "widths": [15, 20, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-velvet-pet-collar-leash-set-f3ede2-featured.png?v=1797821085"},
   {"name": "Vegan leather", "detail": "PU · neoprene lining", "metal": "Steel plate", "color": "#be806c", "url": "https://darkpawpet.com/products/personalized-vegan-leather-pet-collar", "ranges": [[18, 27], [23, 32], [28, 37], [35, 45], [42, 55]], "key": "vegan", "widths": [15, 15, 20, 25, 25], "sizes": ["XS", "S", "M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-vegan-leather-pet-collar-featured-v2.png?v=1797921404"},
   {"name": "Plaid & denim", "detail": "Woven fabric · mesh lining", "metal": "Buckle", "color": "#425775", "url": "https://darkpawpet.com/products/personalized-plaid-denim-dog-collar-custom-engraved-quick-release-buckle-with-breathable-padded-mesh", "ranges": [[26, 42], [31, 50], [38, 60]], "key": "plaid", "widths": [15, 20, 20], "sizes": ["S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-plaid-denim-pet-collar-f3ede2-featured.png?v=1797821092"},
-  {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [], "key": "cowhide", "widths": [15, 18, 23], "sizes": ["M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-genuine-leather-quick-release-dog-collar-f3ede2-featured.png?v=1797821092"}
+  {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [], "key": "cowhide", "widths": [15, 18, 23], "sizes": ["M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-genuine-leather-quick-release-dog-collar-f3ede2-featured.png?v=1797821092"},
+  {"name": "Waterproof reflective", "detail": "PVC · single line", "metal": "Reflective strip", "color": "#e38f9f", "url": "https://darkpawpet.com/products/personalized-waterproof-reflective-dog-collar", "ranges": [[15, 23], [24, 33], [30, 43], [38, 58]], "key": "reflective", "widths": [15, 15, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-reflective-dog-collar-pink-beige-background.png?v=1798371759"}
 ]
 const $ = id => document.getElementById(id)
 const link = (p, source) => p.url + '?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=' + source + '_' + p.key
@@ -56,7 +57,7 @@ if ($('size')) {
       $('breedHeading').textContent = ix < 0 ? 'Use your measurement' :
         breed.selectedOptions[0].text + ' · ' + breed.value
       $('breedPhoto').hidden = ix < 0
-      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all four charts.' :
+      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all five charts.' :
         'The ' + breed.value + ' strap adjusts from ' + plaid.ranges[ix].join(' to ') +
         ' cm (' + plaid.ranges[ix].map(x => (x/2.54).toFixed(1)).join('–') + ' in). Check your own dog before choosing.'
       for (const btn of document.querySelectorAll('[data-example]')) {
@@ -110,11 +111,15 @@ if ($('size')) {
           return '<small>' + label + ' · tighten ' + +(cm-lo).toFixed(2) + ' cm / loosen ' + +(hi-cm).toFixed(2) + ' cm</small>'
         }).join('') : ''}
         <a class="preview" href="pet-collar-engraving-preview.html#style-${p.key}" aria-label="Preview engraving on ${p.name}">Preview engraving →</a>
+        <div class="tryLinks">${hits.map(hit => {
+          const s = hit.split(' ')[0]
+          return `<a href="dog-collar-try-on.html?style=${p.key}&amp;size=${s}">Try ${s} in color →</a>`
+        }).join('')}</div>
         </div>
       </div>`)
     }
     box.innerHTML = '<h3>' + Number(cm.toFixed(3)) + ' cm · ' + Number((cm/2.54).toFixed(3)) + ' in</h3>'
-      + (lines.join('') || 'Outside the available 18–62 cm range. Check your units and measure again.')
+      + (lines.join('') || 'Outside the available 15–62 cm range. Check your units and measure again.')
   }
   function calculate() {
     cm = input.valueAsNumber * (unit.value === 'in' ? 2.54 : 1)
@@ -177,10 +182,20 @@ if ($('engrave')) {
    $('place').textContent=p.name+' · '+p.metal
    document.querySelector('.strap').style.setProperty('--strap',p.color)
    document.querySelector('.plate').classList.toggle('brushed',p.key === 'plaid')
+   const strip = p.key === 'reflective'
+   const plate = document.querySelector('.plate')
+   plate.classList.toggle('strip',strip)
+   plate.querySelector('svg').setAttribute('viewBox',strip?'0 18 240 42':'0 0 240 78')
+   plate.querySelector('svg').setAttribute('aria-label',strip?'Single-line engraving mockup':'Two-line engraving mockup')
+   $('topLine').setAttribute('y',strip?45:32)
    let tight=false
-   for(const [id,key,base] of [['topLine','pet',32],['bottomLine','phone',22]]){
+   for(const [id,key,base] of [['topLine','pet',strip?18:32],['bottomLine','phone',22]]){
    const node=$(id)
    node.textContent=$('pet').value.trim()||$('phone').value.trim()?$(key).value.trim():$(key).placeholder
+   if(strip) {
+     const entered = [$('pet'),$('phone')].map(field=>field.value.trim()).filter(Boolean)
+     node.textContent = key==='pet' ? (entered.length?entered:[$('pet').placeholder,$('phone').placeholder]).join('  ') : ''
+   }
    node.setAttribute('font-size',base)
    const scale=Math.min(1,226/(node.getComputedTextLength()||1))
    node.setAttribute('font-size',base*scale)
@@ -258,7 +273,19 @@ if ($('tags')) {
   const status = $('copied'), copy = $('copyTag'), manual = $('manual')
   const lines = () => [nameInput.value.trim(),phoneInput.value.trim()]
   let version = 0
+  const tagBase = $('tagOrder').href
+  function updateTagLink() {
+    const option = shape.selectedOptions[0].dataset
+    const design = {paw:'Paw Print Bone',bone:'Bone',fish:'Fish',cat:'Cat Head'}[option.shape]
+    const metal = finish.value === 'gold' ? 'Gold' : 'Silver'
+    const title = metal+' '+design+' - '+option.w+' x '+option.h+' mm'
+    const id = tagOptions.designs[title]?.[$('lettering').value]
+    $('tagOrder').href = id ? tagBase + '&variant=' + id : tagBase
+    $('tagOrder').textContent = id ? 'View '+metal+' '+design+' · '+$('lettering').value+' ↗' : 'View tag options ↗'
+  }
+  $('lettering').onchange = updateTagLink
   function drawTag() {
+    updateTagLink()
     version++
     const [name,phone] = lines()
     const option = shape.selectedOptions[0]
