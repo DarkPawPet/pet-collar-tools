@@ -151,6 +151,10 @@ if ($('size')) {
     input.value = byBreed ? 24 : 13.4
     calculate()
   }
+  const initial = new URLSearchParams(location.search)
+  if (['in','cm'].includes(initial.get('unit'))) unit.value=initial.get('unit')
+  const initialMeasure=Number(initial.get('measure'))
+  if (Number.isFinite(initialMeasure) && initialMeasure>0 && initialMeasure<=300) input.value=initialMeasure
   calculate()
 }
 
