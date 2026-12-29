@@ -414,3 +414,5 @@ body:has(#catFit) .notes th:first-child{width:44%}
  #proofs,#catSummary{scroll-margin-top:40px}
 }
 @media print{#printWidth{display:none!important}}
+
+.brand .brand-icon{display:block;width:36px;height:36px;object-fit:contain;flex:none;background:transparent}@media(max-width:700px){.brand .brand-icon{width:32px;height:32px}}
