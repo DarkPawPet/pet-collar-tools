@@ -67,7 +67,7 @@
       $('fitNote').textContent = 'Combination unavailable. Choose another size.'
       return
     }
-    buy.href = link(item,'tryon')+'&variant='+id
+    buy.href = link(item,'tryon')+'?variant='+id
     buy.textContent = 'View '+shade+' · '+fit.value+' in store ↗'
     buy.hidden = false
     $('fitNote').textContent = 'Confirm the fit and enter engraving in the store.'
@@ -133,3 +133,4 @@
   canvas.onlostpointercapture = ()=>{drag=null}
   style(true)
 }
+

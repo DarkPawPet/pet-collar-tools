@@ -15,7 +15,7 @@ const shades = {
   Grey:'#888a89',White:'#fffdf5',Red:'#c43b40',Brown:'#86502e',Bronze:'#bb804e'
 }
 const $ = id => document.getElementById(id)
-const link = (p, source) => p.url + '?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=' + source + '_' + p.key
+const link = p => p.url
 
 function followLegacyLink() {
   const id = location.hash.slice(1)
@@ -34,7 +34,7 @@ function matchingSizes(product, cm) {
 function thumbnail(product) {
   const label = product.name.replaceAll('&', '&amp;')
   return `<button type="button" class="zoom thumb" aria-haspopup="dialog" aria-label="Enlarge photo of ${label}">
-    <img src="${product.photo}&amp;width=240" alt="${label}" decoding="async">
+    <img src="${product.photo}&amp;width=240" loading="lazy" alt="${label}" decoding="async">
   </button>`
 }
 
@@ -170,6 +170,7 @@ if ($('compare')) {
 }
 
 if ($('engrave')) {
+  const fromNames=restoreIdea($('pet'))
   const choice = $('styleChoice')
   products.forEach((p,i) => choice.add(new Option(p.name,i)))
   const pickedColor=$('engraveColor'), pickedSize=$('engraveSize')
@@ -187,7 +188,7 @@ if ($('engrave')) {
   }
   function chooseStyle() {
     const match=products.findIndex(p=>location.hash==='#style-'+p.key)
-    choice.selectedIndex=Math.max(0,match)
+    choice.selectedIndex=match<0 && fromNames ? products.findIndex(p=>p.key==='cowhide') : Math.max(0,match)
     setOptions(match>=0)
   }
   const productPhoto = $('stylePhoto')
@@ -210,7 +211,7 @@ if ($('engrave')) {
    $('engraveFit').textContent=variant?'Neck range · '+p.ranges[p.sizes.indexOf(size)].join('–')+' cm':'Choose a size to open the exact color and size.'
    $('order').textContent = variant ? 'View '+color+' · '+size+' in store ↗' : 'View all '+p.name.toLowerCase()+' options ↗'
    document.querySelector('.plate').classList.toggle('buckle', p.metal === 'Buckle')
-   $('order').href=link(p,'engraving')+(variant?'&variant='+variant:'')
+   $('order').href=link(p,'engraving')+(variant?'?variant='+variant:'')
    $('place').textContent=p.name+' · '+p.metal
    document.querySelector('.strap').style.setProperty('--strap',shades[color] || p.color)
    document.querySelector('.plate').classList.toggle('brushed',p.key === 'plaid')
@@ -233,6 +234,7 @@ if ($('engrave')) {
    node.setAttribute('font-size',base*scale)
    if(scale<.72)tight=true
    }
+   tight=drawHardware(p.key,$('topLine').textContent,$('bottomLine').textContent,tight)
    $('hint').textContent=tight?'Text looks crowded. Try a shorter line.':''
   }
   for (const key of ['pet','phone']) $(key).oninput = preview
@@ -304,6 +306,7 @@ if ($('tags')) {
     cat:'M6 42 L5 7 Q5 0 11 4 L33 19 Q50 15 67 19 L89 4 Q95 0 95 7 L94 42 C118 116 -18 116 6 42Z'
   }
   const shape = $('shape'), finish = $('finish'), nameInput = $('tagName'), phoneInput = $('tagPhone')
+  if(restoreIdea(nameInput)) shape.value=shape.querySelector('[data-shape=cat]').value
   const status = $('copied'), copy = $('copyTag'), manual = $('manual')
   const lines = () => [nameInput.value.trim(),phoneInput.value.trim()]
   let version = 0
@@ -317,7 +320,7 @@ if ($('tags')) {
       const style=$('roundStyle').value, color=$('roundColor').value
       const product=tagOptions.round
       const id=product.rows[style][color]
-      $('tagOrder').href=link({...product,key:'round'},'tag_editor')+'&variant='+id
+      $('tagOrder').href=link({...product,key:'round'},'tag_editor')+'?variant='+id
       $('tagOrder').textContent='View '+color+' · '+style+' ↗'
       if($('designPhoto').dataset.style!==style){
         $('designPhoto').dataset.style=style
@@ -329,7 +332,7 @@ if ($('tags')) {
     const metal = finish.value === 'gold' ? 'Gold' : 'Silver'
     const title = metal+' '+design+' - '+option.w+' x '+option.h+' mm'
     const id = tagOptions.designs[title]?.[$('lettering').value]
-    $('tagOrder').href = id ? tagBase + '&variant=' + id : tagBase
+    $('tagOrder').href = id ? tagBase + '?variant=' + id : tagBase
     $('tagOrder').textContent = id ? 'View '+metal+' '+design+' · '+$('lettering').value+' ↗' : 'View tag options ↗'
   }
   $('lettering').onchange = updateTagLink
@@ -432,3 +435,4 @@ document.addEventListener('click', event => {
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close()
 })
+

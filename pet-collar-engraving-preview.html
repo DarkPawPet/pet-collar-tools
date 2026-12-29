@@ -13,20 +13,23 @@
 <meta property="og:url" content="https://tools.darkpawpet.com/pet-collar-engraving-preview.html">
 <link rel="stylesheet" href="tools.css?v=7">
 <script defer src="collarOptions.js?v=6"></script>
-<script defer src="tools.js?v=8"></script>
+<script defer src="lettering.js?v=11"></script>
+<script defer src="tools.js?v=11"></script>
 <script defer src="cards.js?v=6"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="stylesheet" href="/brand.css?v=11">
+<script defer src="/network.js?v=11"></script>
 </head>
-<body>
-<header><a class="brand" href="index.html"><img class="brand-icon" src="brand-icon.png" alt="" width="36" height="36" decoding="async"><strong>DarkPawPet</strong></a><a id="shop" href="https://darkpawpet.com/?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=header_engrave">Visit DarkPawPet ↗</a></header>
+<body data-site="tools">
+<div class="dp-head" role="banner"><div class="dp-inner"><a class="dp-logo" href="/"><img src="/brand-icon.png" alt="" width="35" height="35" decoding="async">DarkPawPet</a><div class="dp-links" role="navigation" aria-label="DarkPawPet sites"><a href="https://go.darkpawpet.com/">Guides</a><a href="https://tools.darkpawpet.com/" aria-current="true">Tools</a><a href="https://names.darkpawpet.com/">Names</a><a href="https://breeds.darkpawpet.com/">Breeds</a></div><a class="dp-shop" href="https://darkpawpet.com/">Shop collars</a></div></div>
 <main>
 <div class="kicker">FREE PET TOOLS</div>
 <h1>Pet collar engraving preview</h1>
 <p class="intro">Try a name and phone number on a buckle, plate or reflective strip. Switch styles to compare the layout.</p>
 <nav aria-label="Tools">
-<a data-id="size" href="index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="9" ry="5"/><path d="M3 10v4c0 7 18 7 18 0v-4M8 14v4M12 15v4M16 14v4"/></svg><span>Size finder</span></a>
+<a data-id="size" href="/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="9" ry="5"/><path d="M3 10v4c0 7 18 7 18 0v-4M8 14v4M12 15v4M16 14v4"/></svg><span>Size finder</span></a>
 <a data-id="width" href="dog-collar-width-guide.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v5M10 7v3M14 7v5M18 7v3"/></svg><span>Width</span></a>
 <a data-id="engrave" href="pet-collar-engraving-preview.html" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4M4 16l4 4M13 20h8"/></svg><span>Engraving</span></a>
 <a data-id="tags" href="pet-id-tag-engraving.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h9l9 9-8 8-10-10Z"/><circle cx="8" cy="8.5" r="1.5"/></svg><span>ID tags</span></a>
@@ -49,12 +52,12 @@
 <label for="pet">Pet name</label><input id="pet" autocomplete="off" placeholder="Shining"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="off" placeholder="202-555-0146"><p><small>Only the selected product options go to the store. Enter your text again before adding to cart.</small></p><a class="cta" id="order" hidden>View this style ↗</a>
 <p><a id="backToPhoto" href="dog-collar-try-on.html">See this color on a photo →</a></p>
 </div>
-<div class="stage"><noscript>Enable JavaScript for a live preview.</noscript><div class="kicker">LAYOUT PREVIEW</div><b id="place"></b><div class="strap"><div class="seam"><div class="plate"><svg role="img" aria-label="Two-line engraving mockup" viewBox="0 0 240 78" fill="currentColor" text-anchor="middle"><text id="topLine" x="120" y="32" font-weight="bold"></text><text id="bottomLine" x="120" y="66"></text></svg></div></div></div><small aria-live="polite" id="hint"></small><small>Illustration only. Hardware, colors and type sizes vary.</small></div></div><div class="pane" style="padding-top:0"><p class="guide"><a href="https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_engraving">What should you engrave on a collar?</a> See examples for two short lines.</p><p>Prefer a separate tag? <a href="pet-id-tag-engraving.html">Preview pet ID tags</a> or <a href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_tags">view personalized pet ID tags</a>.</p></div></section>
+<div class="stage"><noscript>Enable JavaScript for a live preview.</noscript><div class="kicker">ENGRAVING PREVIEW</div><b id="place"></b><div id="hardware" hidden><img id="metalPhoto" alt="" width="1024" height="1024" decoding="async"><svg viewBox="0 0 1024 1024" aria-hidden="true" text-anchor="middle"><text id="etchName"></text><text id="etchNumber"></text></svg></div><div class="strap"><div class="seam"><div class="plate"><svg role="img" aria-label="Two-line engraving mockup" viewBox="0 0 240 78" fill="currentColor" text-anchor="middle"><text id="topLine" x="120" y="32" font-weight="bold"></text><text id="bottomLine" x="120" y="66"></text></svg></div></div></div><small aria-live="polite" id="hint"></small><small>Simulated lettering. The finish, font and scale may vary on your collar.</small></div></div><div class="pane" style="padding-top:0"><p class="guide"><a href="https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar">What should you engrave on a collar?</a> See examples for two short lines.</p><p>Prefer a separate tag? <a href="pet-id-tag-engraving.html">Preview pet ID tags</a> or <a href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats">view personalized pet ID tags</a>.</p></div></section>
 <div id="shareBar" hidden><div><b>Keep your results</b><small id="privacy"></small></div>
 <div class="samples"><button id="saveCard">Save image</button><button id="shareCard">Share</button></div>
 <small role="status" id="shareStatus"></small><input id="shareUrl" readonly hidden aria-label="Tool link"></div>
 <aside class="real">
-  <button type="button" class="zoom " aria-label="Enlarge photo of Four of Shining’s personalized collars with engraved buckles and plates" aria-haspopup="dialog"><img class="" src="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=720" alt="Four of Shining’s personalized collars with engraved buckles and plates" decoding="async" loading="lazy"></button>
+  <button type="button" class="zoom " aria-label="Enlarge photo of Four of Shining’s personalized collars with engraved buckles and plates" aria-haspopup="dialog"><img class="" src="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=720" alt="Four of Shining’s personalized collars with engraved buckles and plates" decoding="async" loading="lazy" width="800" height="800" srcset="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=240 240w, https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=560 560w, https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=720 720w" sizes="(max-width: 700px) 90vw, 350px"></button>
   <div><div class="kicker">FROM OUR HOME</div><h2>Shining’s collars</h2>
   <p>These are four collars we made for our Yorkie. Open the photo to compare the lettering on the buckle with the lettering on a separate plate.</p>
   <a href="dog-collar-materials.html">See which styles use a buckle or plate →</a></div></aside>
@@ -63,11 +66,16 @@
 <p>Ordering for more than one pet? <a href="pet-id-text-generator.html">Prepare separate engraving lines with one shared number</a>.</p><h2>What fits on two lines?</h2>
 <p>Try <b>Shining</b> on line one and <b>202-555-0146</b> on line two. If the name looks crowded, try a nickname. Keep the full phone number and check every digit before you order.</p>
 <p>For a phone-only layout, leave the name blank. The sample text disappears as soon as you enter either line. Check the actual engraving limits for your chosen style.</p>
-<p>Still picking a collar? <a href="index.html">Check the neck measurement</a> or <a href="dog-collar-materials.html">compare buckles and plates</a>.</p>
+<p>Still picking a collar? <a href="/">Check the neck measurement</a> or <a href="dog-collar-materials.html">compare buckles and plates</a>.</p>
 </div>
 <div class="notes"><h2>Choose your next step</h2><p>Deciding where to put their name? <a href="https://go.darkpawpet.com/personalize/">Compare engraved buckles, nameplates and ID tags</a> before ordering.</p><p>Still deciding what to engrave? Explore the <a href="https://names.darkpawpet.com/">pet name generator</a> for ideas, then try your favorite here.</p></div>
 </main>
-<footer>Based on DarkPawPet product charts · Dec 2026 · <a href="https://go.darkpawpet.com/">DarkPawPet shopping guides</a> · <a href="https://github.com/DarkPawPet/pet-collar-tools">Open source on GitHub</a></footer>
+<footer class="dp-foot"><div class="dp-inner"><div class="dp-index">
+<div><a class="dp-logo" href="/"><img src="/brand-icon.png" alt="" width="35" height="35" decoding="async">DarkPawPet</a><span>Made for Them. Loved by You.</span></div>
+<div><a href="https://go.darkpawpet.com/">Shopping guides</a><a href="https://tools.darkpawpet.com/">Free pet tools</a><a href="https://names.darkpawpet.com/">Pet names</a><a href="https://breeds.darkpawpet.com/">Breed guides</a></div>
+<div><a href="https://darkpawpet.com/">Shop DarkPawPet</a><a href="https://tools.darkpawpet.com/pet-collar-engraving-preview.html">Design a collar</a><a href="https://darkpawpet.com/blogs/pet-guides">Pet Guides</a><a href="https://darkpawpet.com/pages/our-story">Our story</a></div></div>
+<div class="dp-meta"><span>© DarkPawPet</span><a href="https://github.com/DarkPawPet/pet-collar-tools">Open source on GitHub</a><a href="https://darkpawpet.com/policies/privacy-policy">Privacy</a><button class="dp-settings" type="button" hidden>Cookie settings</button></div></div></footer>
+<aside class="dp-consent" aria-label="Analytics preferences" hidden><span>Allow Google Analytics cookies to help us understand how visitors use our guides and tools?</span> <a href="https://darkpawpet.com/policies/privacy-policy">Privacy policy</a><div><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Allow</button></div></aside>
 <dialog id="viewer" aria-labelledby="photoCaption">
   <form method="dialog"><button autofocus aria-label="Close photo">Close ✕</button></form>
   <img id="largePhoto" alt="">
@@ -76,3 +84,4 @@
 </dialog>
 </body>
 </html>
+

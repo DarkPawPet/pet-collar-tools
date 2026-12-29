@@ -43,7 +43,7 @@
       select.onchange = ()=>{
         for (const a of el.querySelectorAll('a')){
           const size=a.dataset.size
-          a.href=link(p,'harness')+'&variant='+p.rows[select.value][size]
+          a.href=link(p,'harness')+'?variant='+p.rows[select.value][size]
           a.textContent='View '+select.value+' · '+size+' ↗'
         }
       }
@@ -73,3 +73,4 @@
   }
   render()
 }
+

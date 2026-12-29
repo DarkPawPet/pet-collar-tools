@@ -35,7 +35,7 @@
       for(const size of sizes){
         const id=product.rows[color][size]
         const a=document.createElement('a')
-        a.href=link(product,'cat_fit')+'&variant='+id
+        a.href=link(product,'cat_fit')+'?variant='+id
         a.textContent='View '+color+(size==='one'?'':' · '+size)+' ↗'
         links.append(a)
       }
@@ -121,5 +121,6 @@
   n=toCm(neck)
   c=toCm(chest)
   render()
-  if(location.hash==='#chest')chest.focus()
+  if(['#catChest','#chest'].includes(location.hash))chest.focus()
 }
+
