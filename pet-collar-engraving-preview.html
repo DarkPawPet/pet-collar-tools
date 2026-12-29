@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pet collar engraving preview | DarkPawPet</title>
-<meta name="description" content="Try a name and number on six collars. Compare a single reflective line with two lines on a buckle or nameplate.">
+<meta name="description" content="Try a name and number on seven collars. Compare a single reflective line with two lines on a buckle or nameplate.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://darkpawpet.github.io/pet-collar-tools/pet-collar-engraving-preview.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pet collar engraving preview | DarkPawPet">
-<meta property="og:description" content="Try a name and number on six collars. Compare a single reflective line with two lines on a buckle or nameplate.">
+<meta property="og:description" content="Try a name and number on seven collars. Compare a single reflective line with two lines on a buckle or nameplate.">
 <meta property="og:url" content="https://darkpawpet.github.io/pet-collar-tools/pet-collar-engraving-preview.html">
-<link rel="stylesheet" href="tools.css?v=5">
-<script defer src="tools.js?v=5"></script>
-<script defer src="cards.js?v=5"></script>
+<link rel="stylesheet" href="tools.css?v=6">
+<script defer src="collarOptions.js?v=6"></script>
+<script defer src="tools.js?v=6"></script>
+<script defer src="cards.js?v=6"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header><a class="brand" href="index.html"><svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><ellipse cx="5" cy="13" rx="3" ry="4.5" transform="rotate(-20 5 13)"/><ellipse cx="12" cy="7" rx="3.2" ry="4.8"/><ellipse cx="21" cy="7" rx="3.2" ry="4.8"/><ellipse cx="28" cy="13" rx="3" ry="4.5" transform="rotate(20 28 13)"/><path d="M6 23Q16 4 26 23Q30 32 19 29Q16 28 13 29Q2 32 6 23"/></svg><strong>DarkPawPet</strong></a><a id="shop" href="https://darkpawpet.com/?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=header_engrave">Visit DarkPawPet ↗</a></header>
 <main>
-<div class="kicker">FREE COLLAR TOOLS</div>
+<div class="kicker">FREE PET TOOLS</div>
 <h1>Pet collar engraving preview</h1>
 <p class="intro">Try a name and phone number on a buckle, plate or reflective strip. Switch styles to compare the layout.</p>
 <nav aria-label="Tools">
@@ -34,11 +35,20 @@
 <a data-id="tryon" href="dog-collar-try-on.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h4l2-3h6l2 3h4v15H3z M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg><span>Try on</span></a>
 <a data-id="harness" href="dog-harness-size-calculator.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h5l3 7 3-7h5l-4 11v6H8v-6z M8 15h8"/></svg><span>Harness</span></a>
 <a data-id="poster" href="lost-pet-poster-maker.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 2h16v20H4z M8 6h8 M8 18h8 M14.5 11a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M14 13l2 2"/></svg><span>Lost pet</span></a>
+<a data-id="cat" href="cat-collar-harness-size-calculator.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 3 3l6 3a11 11 0 0 1 6 0l6-3-1 6a8.6 7.1 0 1 1-16 0z M9 11v1m6-1v1m-4 3h2"/></svg><span>Cat fit</span></a>
+<a data-id="text" href="pet-id-text-generator.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h13v14H7z M4 7H3v14h13v-1 M10 8h7m-7 4h5"/></svg><span>ID text</span></a>
 </nav>
 <section id="engrave"><div class="split"><div class="pane"><h2>Try your text</h2><label for="styleChoice">Collar style</label><select id="styleChoice"></select>
   <div class="selection"><button type="button" class="zoom thumb" aria-haspopup="dialog" hidden><img id="stylePhoto" alt=""></button>
-  <small id="styleInfo"></small></div><label for="pet">Pet name</label><input id="pet" autocomplete="off" placeholder="Shining"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="off" placeholder="202-555-0146"><p><small>Your text stays in this tab. You’ll need to re-enter it on the product page.</small></p><a class="cta" id="order" hidden>View this style ↗</a></div>
-<div class="stage"><noscript>Enable JavaScript for a live preview.</noscript><div class="kicker">LAYOUT PREVIEW</div><b id="place"></b><div class="strap"><div class="seam"><div class="plate"><svg role="img" aria-label="Two-line engraving mockup" viewBox="0 0 240 78" fill="currentColor" text-anchor="middle"><text id="topLine" x="120" y="32" font-weight="bold"></text><text id="bottomLine" x="120" y="66"></text></svg></div></div></div><small aria-live="polite" id="hint"></small><small>Illustration only. Hardware, colors and type sizes vary.</small></div></div><div class="pane" style="padding-top:0"><p class="guide"><a href="https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_engraving">What should you engrave on a collar?</a> See examples for two short lines.</p><p>Prefer a separate tag? <a href="pet-id-tag-engraving.html">Preview six ID tag shapes and sizes</a> or <a href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_tags">view personalized pet ID tags</a>.</p></div></section>
+  <small id="styleInfo"></small></div><div class="optionsRow">
+  <label>Color<select id="engraveColor"></select></label>
+  <label>Size<select id="engraveSize"></select></label>
+</div>
+<small id="engraveFit"></small>
+<label for="pet">Pet name</label><input id="pet" autocomplete="off" placeholder="Shining"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="off" placeholder="202-555-0146"><p><small>Only the selected product options go to the store. Enter your text again before adding to cart.</small></p><a class="cta" id="order" hidden>View this style ↗</a>
+<p><a id="backToPhoto" href="dog-collar-try-on.html">See this color on a photo →</a></p>
+</div>
+<div class="stage"><noscript>Enable JavaScript for a live preview.</noscript><div class="kicker">LAYOUT PREVIEW</div><b id="place"></b><div class="strap"><div class="seam"><div class="plate"><svg role="img" aria-label="Two-line engraving mockup" viewBox="0 0 240 78" fill="currentColor" text-anchor="middle"><text id="topLine" x="120" y="32" font-weight="bold"></text><text id="bottomLine" x="120" y="66"></text></svg></div></div></div><small aria-live="polite" id="hint"></small><small>Illustration only. Hardware, colors and type sizes vary.</small></div></div><div class="pane" style="padding-top:0"><p class="guide"><a href="https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_engraving">What should you engrave on a collar?</a> See examples for two short lines.</p><p>Prefer a separate tag? <a href="pet-id-tag-engraving.html">Preview pet ID tags</a> or <a href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats?utm_source=pet_collar_tools&amp;utm_medium=referral&amp;utm_campaign=collar_guide&amp;utm_content=tool_tags">view personalized pet ID tags</a>.</p></div></section>
 <div id="shareBar" hidden><div><b>Keep your results</b><small id="privacy"></small></div>
 <div class="samples"><button id="saveCard">Save image</button><button id="shareCard">Share</button></div>
 <small role="status" id="shareStatus"></small><input id="shareUrl" readonly hidden aria-label="Tool link"></div>
@@ -49,7 +59,7 @@
   <a href="dog-collar-materials.html">See which styles use a buckle or plate →</a></div></aside>
   <div class="notes">
 <p>The waterproof collar puts the name and optional number together on one reflective line. <a href="dog-collar-try-on.html?style=reflective">Try the five strap colors</a>.</p>
-<h2>What fits on two lines?</h2>
+<p>Ordering for more than one pet? <a href="pet-id-text-generator.html">Prepare separate engraving lines with one shared number</a>.</p><h2>What fits on two lines?</h2>
 <p>Try <b>Shining</b> on line one and <b>202-555-0146</b> on line two. If the name looks crowded, try a nickname. Keep the full phone number and check every digit before you order.</p>
 <p>For a phone-only layout, leave the name blank. The sample text disappears as soon as you enter either line. Check the actual engraving limits for your chosen style.</p>
 <p>Still picking a collar? <a href="index.html">Check the neck measurement</a> or <a href="dog-collar-materials.html">compare buckles and plates</a>.</p>

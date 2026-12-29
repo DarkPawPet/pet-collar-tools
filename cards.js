@@ -1,10 +1,3 @@
-// Color names match the store options. Illustration tones are approximate.
-const shades = {
-  Black:'#302c2c',Orange:'#e87232',Lilac:'#b5a0d4','Mint Green':'#82cbb0',
-  'Lake Blue':'#207e90','Gray Blue':'#758fa3','Light Blue':'#93cae7',
-  Blue:'#3553a2',Purple:'#8851a1',Pink:'#e7a6ad',Green:'#27614f',
-  Grey:'#888a89',White:'#fffdf5',Red:'#c43b40',Brown:'#86502e',Bronze:'#bb804e'
-}
 const coats = [
   ['Golden','#df9c4d',['Lake Blue','Green','Red']],
   ['Black','#34343c',['Light Blue','Pink','Bronze']],
@@ -109,7 +102,7 @@ if($('colors')){
     $('pup').setAttribute('aria-label',coat[0]+' dog wearing a '+color+' collar')
     $('pairName').textContent=color+' on '+coat[0].toLowerCase()+' fur'
     $('pairReason').textContent=reasons[color]
-    $('colorProduct').innerHTML=thumbnail(p)+'<div><a href="'+link(p,'color_'+color.toLowerCase().replace(' ','_'))+'">View '+p.name.toLowerCase()+' ↗</a><small>Choose '+color+' on the product page.</small></div>'
+    $('colorProduct').innerHTML=thumbnail({...p,photo:catalogPhoto(p,color),name:p.name+' · '+color})+'<div><a href="'+link(p,'color_'+color.toLowerCase().replace(' ','_'))+'">View '+p.name.toLowerCase()+' ↗</a><small>Choose '+color+' on the product page.</small></div>'
     $('tryShade').href='dog-collar-try-on.html?style='+p.key+'&color='+encodeURIComponent(color)
     $('tryShade').textContent='Try '+color+' on your photo →'
     Array.from($('swatches').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))
@@ -139,6 +132,8 @@ function cardData() {
       [h.textContent,h.nextElementSibling.textContent])
     return rows.length ? [$('converted').textContent,rows] : null
   }
+  if ($('tags') && $('shape').value==='round') return ['Round ID tag',[
+    ['Front',$('roundStyle').value],['Color',$('roundColor').value],['Back','Silver tone · 25 mm']]]
   if ($('tags')) return ['Pet ID tag',[
     ['Finish',$('finish').selectedOptions[0].text],['Shape',$('shape').selectedOptions[0].text],
     ['Size',$('tagDimensions').textContent]]]

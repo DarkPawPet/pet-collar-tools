@@ -47,6 +47,17 @@
     canvas.setAttribute('aria-label',(image?'Your photo':'Sample dog')+' with a '+shade+' collar')
   }
   function order(){
+    const photo=catalogPhoto(item,shade,fit.value)
+    if($('refPhoto').dataset.photo!==photo) {
+      $('refPhoto').dataset.photo=photo
+      const name=[item.name,shade,item.key==='cowhide'?fit.value:''].filter(Boolean).join(' · ')
+      $('refPhoto').innerHTML=thumbnail({name,photo})+'<small>'+item.detail+'<br>'+item.metal+'</small>'
+    }
+    const etch = new URL('pet-collar-engraving-preview.html',location.href)
+    etch.hash = 'style-'+item.key
+    etch.searchParams.set('color',shade)
+    if(fit.value) etch.searchParams.set('size',fit.value)
+    $('etch').href = etch.href
     buy.hidden = true
     buy.removeAttribute('href')
     $('fitNote').textContent = 'Choose a size to view this color in the store.'
@@ -70,14 +81,12 @@
   }
   function style(first){
     item = choices.find(p=>p.key===model.value)
-    $('refPhoto').innerHTML = thumbnail(item)+'<small>'+item.detail+'<br>'+item.metal+'</small>'
-    $('etch').href = 'pet-collar-engraving-preview.html#style-'+item.key
     fit.replaceChildren(new Option('Choose a size',''))
     item.sizes.forEach((s,i)=>{
       const range = item.ranges[i]
       fit.add(new Option(s+' · '+range.join('–')+' cm / '+range.map(n=>(n/2.54).toFixed(1)).join('–')+' in',s))
     })
-    if(first && item.sizes.includes(query.get('size'))) fit.value = query.get('size')
+    if(first && item.key===query.get('style') && item.sizes.includes(query.get('size'))) fit.value = query.get('size')
     $('chips').replaceChildren()
     const colors = Object.keys(collarOptions[item.key])
     for(const c of colors){

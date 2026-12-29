@@ -1,4 +1,4 @@
-# Dog collar, harness and pet ID tools
+# Dog and cat sizing, collar and ID tools
 
 [Open the free tools](https://darkpawpet.github.io/pet-collar-tools/) · [Try a collar color](https://darkpawpet.github.io/pet-collar-tools/dog-collar-color-picker.html) · [Find a breed](https://darkpawpet.github.io/pet-collar-tools/dog-collar-size-by-breed.html)
 
@@ -6,6 +6,8 @@ Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=p
 
 | What do you want to check? | Tool |
 | --- | --- |
+| Do I need neck size or chest girth for a cat? | [Cat collar and harness charts](https://darkpawpet.github.io/pet-collar-tools/cat-collar-harness-size-calculator.html) |
+| Can I prepare ID text for several pets with one number? | [Pet ID text generator](https://darkpawpet.github.io/pet-collar-tools/pet-id-text-generator.html) |
 | What would a different collar color look like on my dog? | [Virtual collar try-on with a photo](https://darkpawpet.github.io/pet-collar-tools/dog-collar-try-on.html) |
 | Does the harness fit both chest and neck? | [Harness calculator for four styles](https://darkpawpet.github.io/pet-collar-tools/dog-harness-size-calculator.html) |
 | How do I make a missing dog or cat flyer? | [Lost pet poster maker](https://darkpawpet.github.io/pet-collar-tools/lost-pet-poster-maker.html) |
@@ -23,23 +25,25 @@ Try a 14-inch neck. The leather set chart includes both M and L, but L leaves ju
 
 - **Between sizes?** Follow [the 34 cm sizing example](https://darkpawpet.com/blogs/pet-guides/dog-collar-size-34-cm-neck?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_size) to see how the same measurement fits different styles.
 - **Short on space?** Check [what to engrave on a dog collar](https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_engraving) before trying the two-line preview.
-- **Choosing a material?** Compare [genuine leather and vegan leather](https://darkpawpet.com/blogs/pet-guides/genuine-leather-vs-vegan-leather-dog-collars?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_materials) alongside the six styles in the tool.
+- **Choosing a material?** Compare [genuine leather and vegan leather](https://darkpawpet.com/blogs/pet-guides/genuine-leather-vs-vegan-leather-dog-collars?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_materials) alongside the seven styles in the tool.
 - **Switch collars often?** Compare [an engraved collar with a separate ID tag](https://darkpawpet.com/blogs/pet-guides/engraved-dog-collar-vs-id-tag?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=readme_id_guide).
 
 ## Run locally
-Open index.html in a browser. No build, server, dependencies or sign-in required. For GitHub Pages serve the folder containing index.html. Keep all ten HTML pages, JS files and tools.css together. Replace the Search Console ownership tag in index.html when hosting your own copy. The original #size, #engrave and #compare links on the home page still work.
+Open index.html in a browser. No build, server, dependencies or sign-in required. For GitHub Pages serve the folder containing index.html. Keep all twelve HTML pages, JS files and tools.css together. Replace the Search Console ownership tag in index.html when hosting your own copy. The original #size, #engrave and #compare links on the home page still work.
 
 ## Example
-13.4 inches converts to 34.036 cm. That matches M in the leather set, S in velvet, M in vegan leather S or M in plaid/denim and M in reflective PVC. The standalone cowhide collar only specifies strap length.
+13.4 inches converts to 34.036 cm. That matches M in the leather set, S in velvet, M in vegan leather, S or M in plaid/denim, M in reflective PVC and M in floral PU. The standalone cowhide buckle collar starts at 35 cm.
 
 ## Data and privacy
-The products array in tools.js transcribes the linked store charts as of 2026-12-28. Each pair is an inclusive centimeter range. Verify the store charts before updating ranges and retest overlaps and endpoints. Update the example table and materials list alongside any product changes. The plaid chart starts at S. Its breed examples apply only to that product and never change the calculator’s matches. Widths are in millimeters. A blank width or neck range means the product chart lacks that specification. The width guide compares nearby values from 10 to 35 mm, with ties shown together. Both conversion tools use 25.4 mm per inch.
+The products array in tools.js transcribes the linked store charts as of 2026-12-29. Each pair is an inclusive centimeter range. Verify the store charts before updating ranges and retest overlaps and endpoints. Update the example table and materials list alongside any product changes. The plaid chart starts at S. Its breed examples apply only to that product and never change the calculator’s matches. Widths are in millimeters. A blank width or neck range means the product chart lacks that specification. The width guide compares nearby values from 10 to 55 mm, with ties shown together. Both conversion tools use 25.4 mm per inch.
 
-The ID tag options follow the six published sizes in two finishes. The drawings approximate the proportions. The preview uses a sample font. The design number selects the corresponding option at the store. The two-line copy button places the entered name and number on the system clipboard only when requested. Clearing the form leaves the clipboard unchanged.
+The ID tag options include six shapes and sizes in two finishes, plus the 25 mm round tag with four designs and six colors. The drawings approximate the proportions. The preview uses a sample font. The design number selects the corresponding option at the store. The multi-pet text tool formats up to twelve names with one shared number. Its copy buttons include personal details only as requested. The two-line copy button places the entered name and number on the system clipboard only when requested. Clearing the form leaves the clipboard unchanged.
 
 Previews are illustrative. Photos, contact details, engraving text and body measurements stay out of links. The app uses no persistent storage. Internal links may contain the selected style, color or size. The photo tool draws a movable color band, not a fit prediction. Saved try-on images include the photo. Saved or printed flyers include the photo and all details shown. Both tools process images locally.
 
-The collar, harness and tag option files are static snapshots of storefront variants. Update these if the catalog changes. Check the live product page for stock, engraving and final fit. Referral links use pet_collar_tools / referral and the collar_guide campaign with tool-specific content labels. No engraving is submitted automatically. Forks should replace the brand, data and links with their own.
+The cat calculator treats collar neck girth and harness chest girth independently. Both S and M include a 32 cm chest. Neither collar size nor weight is used to infer a harness neck measurement.
+
+The collar, cat, harness and tag option files are static snapshots of storefront variants. Update these and their product photos if the catalog changes. The interactive selectors cover 145 dog collars, 68 dog harnesses, 26 cat collar or harness options and 168 tag combinations. The single-option bronze tag has a separate direct link. Check the live product page for stock, engraving and final fit. Referral links use pet_collar_tools / referral and the collar_guide campaign with tool-specific content labels. No engraving is submitted automatically. Forks should replace the brand, data and links with their own.
 
 ## Result cards
 Save a 1000 × 1500 PNG locally. The device share sheet can send the card with the tool URL if supported. Otherwise copy the canonical link and attach the image separately. Size cards include the measurement. Engraving and ID tag cards include only style details and omit both lines of personal text. Color suggestions use illustrated approximations of velvet and vegan leather options. The try-on tool can open a specific color and size.

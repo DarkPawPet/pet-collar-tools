@@ -3,9 +3,17 @@ const products = [
   {"name": "Velvet walk set", "detail": "Padded velvet · 4 ft leash", "metal": "Buckle", "color": "#46645c", "url": "https://darkpawpet.com/products/personalized-velvet-pet-collar-leash-set-custom-engraved-for-cats-small-to-medium-dogs", "ranges": [[20, 30], [30, 40], [35, 50], [40, 60]], "key": "velvet", "widths": [15, 20, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-velvet-pet-collar-leash-set-f3ede2-featured.png?v=1797821085"},
   {"name": "Vegan leather", "detail": "PU · neoprene lining", "metal": "Steel plate", "color": "#be806c", "url": "https://darkpawpet.com/products/personalized-vegan-leather-pet-collar", "ranges": [[18, 27], [23, 32], [28, 37], [35, 45], [42, 55]], "key": "vegan", "widths": [15, 15, 20, 25, 25], "sizes": ["XS", "S", "M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-vegan-leather-pet-collar-featured-v2.png?v=1797921404"},
   {"name": "Plaid & denim", "detail": "Woven fabric · mesh lining", "metal": "Buckle", "color": "#425775", "url": "https://darkpawpet.com/products/personalized-plaid-denim-dog-collar-custom-engraved-quick-release-buckle-with-breathable-padded-mesh", "ranges": [[26, 42], [31, 50], [38, 60]], "key": "plaid", "widths": [15, 20, 20], "sizes": ["S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-plaid-denim-pet-collar-f3ede2-featured.png?v=1797821092"},
-  {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [], "key": "cowhide", "widths": [15, 18, 23], "sizes": ["M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-genuine-leather-quick-release-dog-collar-f3ede2-featured.png?v=1797821092"},
-  {"name": "Waterproof reflective", "detail": "PVC · single line", "metal": "Reflective strip", "color": "#e38f9f", "url": "https://darkpawpet.com/products/personalized-waterproof-reflective-dog-collar", "ranges": [[15, 23], [24, 33], [30, 43], [38, 58]], "key": "reflective", "widths": [15, 15, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-reflective-dog-collar-pink-beige-background.png?v=1798371759"}
+  {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [[35, 45], [38, 52], [40, 62]], "key": "cowhide", "widths": [15, 20, 25], "sizes": ["S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-genuine-leather-quick-release-dog-collar-f3ede2-featured.png?v=1797821092"},
+  {"name": "Waterproof reflective", "detail": "PVC · single line", "metal": "Reflective strip", "color": "#e38f9f", "url": "https://darkpawpet.com/products/personalized-waterproof-reflective-dog-collar", "ranges": [[15, 23], [24, 33], [30, 43], [38, 58]], "key": "reflective", "widths": [15, 15, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-reflective-dog-collar-pink-beige-background.png?v=1798371759"},
+  {"name": "Floral embossed", "detail": "Padded PU · pin buckle", "metal": "Gold-tone plate", "color": "#764435", "url": "https://darkpawpet.com/products/floral-embossed-dog-collar", "key": "floral", "ranges": [[33.5, 43.5], [43, 53], [52, 62]], "widths": [33, 40, 50], "sizes": ["M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-floral-dog-collar-hero.png?v=1798510945"}
 ]
+// Color names match the store options. Illustration tones are approximate.
+const shades = {
+  Black:'#302c2c',Orange:'#e87232',Lilac:'#b5a0d4','Mint Green':'#82cbb0',
+  'Lake Blue':'#207e90','Gray Blue':'#758fa3','Light Blue':'#93cae7',
+  Blue:'#3553a2',Purple:'#8851a1',Pink:'#e7a6ad',Green:'#27614f',
+  Grey:'#888a89',White:'#fffdf5',Red:'#c43b40',Brown:'#86502e',Bronze:'#bb804e'
+}
 const $ = id => document.getElementById(id)
 const link = (p, source) => p.url + '?utm_source=pet_collar_tools&utm_medium=referral&utm_campaign=collar_guide&utm_content=' + source + '_' + p.key
 
@@ -57,7 +65,7 @@ if ($('size')) {
       $('breedHeading').textContent = ix < 0 ? 'Use your measurement' :
         breed.selectedOptions[0].text + ' · ' + breed.value
       $('breedPhoto').hidden = ix < 0
-      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all five charts.' :
+      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all seven charts.' :
         'The ' + breed.value + ' strap adjusts from ' + plaid.ranges[ix].join(' to ') +
         ' cm (' + plaid.ranges[ix].map(x => (x/2.54).toFixed(1)).join('–') + ' in). Check your own dog before choosing.'
       for (const btn of document.querySelectorAll('[data-example]')) {
@@ -160,14 +168,29 @@ if ($('compare')) {
 if ($('engrave')) {
   const choice = $('styleChoice')
   products.forEach((p,i) => choice.add(new Option(p.name,i)))
-  function chooseStyle() {
-    choice.selectedIndex = Math.max(0, products.findIndex(p => location.hash === '#style-' + p.key))
+  const pickedColor=$('engraveColor'), pickedSize=$('engraveSize')
+  function setOptions(carry) {
+    const p=products[choice.selectedIndex]
+    const colors=Object.keys(collarOptions[p.key])
+    pickedColor.replaceChildren(...colors.map(c=>new Option(c,c)))
+    pickedSize.replaceChildren(new Option('Choose size',''),...p.sizes.map(s=>new Option(s,s)))
+    if(carry) {
+      const params=new URLSearchParams(location.search)
+      if(colors.includes(params.get('color'))) pickedColor.value=params.get('color')
+      if(p.sizes.includes(params.get('size'))) pickedSize.value=params.get('size')
+    }
     preview()
+  }
+  function chooseStyle() {
+    const match=products.findIndex(p=>location.hash==='#style-'+p.key)
+    choice.selectedIndex=Math.max(0,match)
+    setOptions(match>=0)
   }
   const productPhoto = $('stylePhoto')
   function preview(){
    const p=products[$('styleChoice').selectedIndex]
-   const url = p.photo + '&width=320'
+   const color=pickedColor.value, size=pickedSize.value
+   const url = catalogPhoto(p,color,size) + '&width=320'
    if (productPhoto.src !== url) {
      productPhoto.closest('button').hidden = false
      productPhoto.src = url
@@ -176,11 +199,16 @@ if ($('engrave')) {
      $('styleInfo').textContent = p.detail + ' · ' + p.metal
    }
    $('order').hidden = false
-   $('order').textContent = 'View ' + p.name.toLowerCase() + ' ↗'
+   const variant=collarOptions[p.key][color]?.[size]
+   const params=new URLSearchParams({style:p.key,color})
+   if(variant) params.set('size',size)
+   $('backToPhoto').href='dog-collar-try-on.html?'+params.toString()
+   $('engraveFit').textContent=variant?'Neck range · '+p.ranges[p.sizes.indexOf(size)].join('–')+' cm':'Choose a size to open the exact color and size.'
+   $('order').textContent = variant ? 'View '+color+' · '+size+' in store ↗' : 'View all '+p.name.toLowerCase()+' options ↗'
    document.querySelector('.plate').classList.toggle('buckle', p.metal === 'Buckle')
-   $('order').href=link(p,'engraving')
+   $('order').href=link(p,'engraving')+(variant?'&variant='+variant:'')
    $('place').textContent=p.name+' · '+p.metal
-   document.querySelector('.strap').style.setProperty('--strap',p.color)
+   document.querySelector('.strap').style.setProperty('--strap',shades[color] || p.color)
    document.querySelector('.plate').classList.toggle('brushed',p.key === 'plaid')
    const strip = p.key === 'reflective'
    const plate = document.querySelector('.plate')
@@ -203,8 +231,9 @@ if ($('engrave')) {
    }
    $('hint').textContent=tight?'Text looks crowded. Try a shorter line.':''
   }
-  for (const key of ['styleChoice','pet','phone']) $(key).oninput = preview
-  choice.onchange = preview
+  for (const key of ['pet','phone']) $(key).oninput = preview
+  pickedColor.onchange = pickedSize.onchange = preview
+  choice.onchange = ()=>setOptions(false)
   window.addEventListener('hashchange', chooseStyle)
   chooseStyle()
 }
@@ -228,8 +257,8 @@ if ($('width')) {
       return
     }
     summary.textContent = rounded(mm) + ' mm · ' + rounded(mm/10) + ' cm · ' + rounded(mm/25.4) + ' in'
-    if (mm < 10 || mm > 35) {
-      box.textContent = 'The chart covers straps from 15 to 25 mm. Check the unit and measure across the strap.'
+    if (mm < 10 || mm > 55) {
+      box.textContent = 'The chart covers straps from 15 to 50 mm. Check the unit and measure across the strap.'
       return
     }
     box.innerHTML = nearestWidths(mm).map(w => {
@@ -266,6 +295,7 @@ if ($('tags')) {
   const bone = 'M4 50 C-9 14 13 -21 23 19 H77 C87 -21 109 14 96 50 C109 86 87 121 77 81 H23 C13 121 -9 86 4 50Z'
   const outlines = {
     bone, paw:bone,
+    round:'M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z',
     fish:'M0 50 C13 -9 55 -14 77 31 L99 10 Q92 50 99 90 L77 69 C55 114 13 109 0 50 Z',
     cat:'M6 42 L5 7 Q5 0 11 4 L33 19 Q50 15 67 19 L89 4 Q95 0 95 7 L94 42 C118 116 -18 116 6 42Z'
   }
@@ -276,6 +306,21 @@ if ($('tags')) {
   const tagBase = $('tagOrder').href
   function updateTagLink() {
     const option = shape.selectedOptions[0].dataset
+    const round=option.shape==='round'
+    $('classicFields').hidden=round
+    $('roundFields').hidden=!round
+    if(round) {
+      const style=$('roundStyle').value, color=$('roundColor').value
+      const product=tagOptions.round
+      const id=product.rows[style][color]
+      $('tagOrder').href=link({...product,key:'round'},'tag_editor')+'&variant='+id
+      $('tagOrder').textContent='View '+color+' · '+style+' ↗'
+      if($('designPhoto').dataset.style!==style){
+        $('designPhoto').dataset.style=style
+        $('designPhoto').innerHTML=thumbnail({photo:roundPhotos[style],name:style+' tag in six colors'})+'<small>Decorative front · all six colors</small>'
+      }
+      return
+    }
     const design = {paw:'Paw Print Bone',bone:'Bone',fish:'Fish',cat:'Cat Head'}[option.shape]
     const metal = finish.value === 'gold' ? 'Gold' : 'Silver'
     const title = metal+' '+design+' - '+option.w+' x '+option.h+' mm'
@@ -294,11 +339,13 @@ if ($('tags')) {
     const left = 170 - width/2, top = 110 - height/2
     $('silhouette').setAttribute('transform','translate('+left+' '+top+') scale('+width/100+' '+height/100+')')
     $('outline').setAttribute('d',outlines[key])
-    $('outline').setAttribute('fill','url(#'+finish.value+')')
+    const round=key==='round'
+    const surface=round?'Silver-tone back':finish.selectedOptions[0].text
+    $('outline').setAttribute('fill','url(#'+(round?'silver':finish.value)+')')
     $('pawMarks').setAttribute('visibility', key === 'paw' ? 'visible' : 'hidden')
     const x = left + width * (key === 'fish' ? .435 : .5)
     const y = top + height * (key === 'cat' ? .56 : .5)
-    const available = width * ({bone:.79,paw:.525,fish:.64,cat:.79}[key])
+    const available = width * ({bone:.79,paw:.525,fish:.64,cat:.79,round:.84}[key])
     const example = !name && !phone
     const rows = example ? [nameInput.placeholder, phoneInput.placeholder] : [name, phone]
     let tight = false
@@ -313,9 +360,9 @@ if ($('tags')) {
       node.setAttribute('font-size',size*scale)
       if (scale < .72) tight = true
     }
-    $('tagArt').setAttribute('aria-label',option.text + ', ' + finish.selectedOptions[0].text + ', ' + rows.join(' '))
-    $('tagChoice').textContent = finish.selectedOptions[0].text + ' · ' + option.text
-    $('tagDimensions').textContent = w+' × '+h+' mm · '+(w/25.4).toFixed(2)+' × '+(h/25.4).toFixed(2)+' in'
+    $('tagArt').setAttribute('aria-label',option.text + ', ' + surface + ', ' + rows.join(' '))
+    $('tagChoice').textContent = surface + ' · ' + option.text
+    $('tagDimensions').textContent = round?'25 mm diameter · 0.98 in · 8 g':w+' × '+h+' mm · '+(w/25.4).toFixed(2)+' × '+(h/25.4).toFixed(2)+' in'
     $('crowded').textContent = tight ? 'Text looks small. Compare a larger tag or a shorter name.' : (example ? 'Sample text' : '')
     manual.hidden = true
     manual.value = ''
@@ -323,7 +370,8 @@ if ($('tags')) {
     status.textContent = copy.disabled ? 'Fill in both lines to copy your text.' : 'Check every digit before copying.'
   }
   for (const field of [nameInput, phoneInput]) field.oninput = drawTag
-  for (const select of [shape, finish]) select.onchange = drawTag
+  if(location.hash==='#round') shape.value='round'
+  for (const select of [shape, finish, $('roundStyle'), $('roundColor')]) select.onchange = drawTag
   $('resetTag').onclick = () => {
     nameInput.value = phoneInput.value = ''
     drawTag()

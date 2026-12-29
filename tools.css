@@ -357,3 +357,60 @@ button:disabled{opacity:.5;cursor:default;box-shadow:none}
 #studio #refPhoto:has(.thumb[hidden]){margin-block:6px}
 #studio #chosen{font-size:15px}
 #studio .row button{flex:1 1 auto}
+
+/* Product selection, cat sizing and engraving proofs */
+nav{grid-template-columns:repeat(12,minmax(0,1fr))}
+nav a:nth-child(n){font-size:clamp(12px,1.2vw,14px)}
+.chartScroll table{min-width:585px}
+.optionsRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.optionsRow label{min-width:0}
+.optionsRow select{margin-top:5px;font-weight:400;font-size:16px;padding-inline:9px}
+#refPhoto .thumb,#engrave .thumb,#designPhoto .thumb{width:95px;max-width:38%}
+#catFit small,#batch small{display:block;margin-top:6px}
+#catFit .hMatch .thumb{width:74px}
+#catFit .hMatch .match>div:first-child{flex:none}
+#catSummary p{font-size:16px}
+.catGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.catGallery .thumb{width:100%;max-width:100%}
+.catGallery small{font-size:13px}
+.catGallery:has(.zoom[hidden]){grid-template-columns:1fr}
+#batch textarea{font:inherit;color:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical}
+#batch .proof{display:flex;align-items:center;gap:10px;background:white;padding:15px 16px;border:1px solid #d7e0d6;border-radius:12px;margin:12px 0}
+.proof>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.proof b,.proof span{display:block;white-space:pre-wrap}
+.proof b{font-size:19px}
+.proof small{letter-spacing:1px;font-size:11px}
+.proof button{font-size:14px}
+#batchNext{margin-top:18px}
+#batchFeedback{overflow-wrap:anywhere}
+#batchManual{min-height:100px}
+#engraveFit{display:block}
+#tagStage small,#catFit small{line-height:1.5}
+#catFit table{table-layout:fixed}
+body:has(#catFit) .notes th:first-child{width:44%}
+@media(max-width:990px){
+ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ nav a:nth-child(n){padding-block:5px;font-size:13px}
+}
+@media(max-width:510px){
+ nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ nav a:nth-child(n){font-size:12px;gap:2px;min-height:46px}
+ .optionsRow select{font-size:16px;padding-inline:5px}
+ #catFit .hMatch .thumb{width:58px}
+ #catFit .hMatch .match{gap:9px}
+ #catFit .hMatch b{font-size:15px}
+ #batch .proof{padding:12px}
+}
+@media print{
+ body:has(#printGuide) main,body:has(#printGuide) .notes{padding:0}
+ #printGuide h2{font-size:16pt;margin:0}
+ #printGuide p{font-size:10pt;line-height:1.25;margin:2mm 0}
+ #printGuide #scale{margin:3mm 0;font-size:10pt}
+ #printGuide .ruler{margin:2.5mm 0;break-inside:avoid;font-size:10pt}
+}
+.jumpProofs{display:none}
+@media(max-width:700px){
+ .jumpProofs{display:inline-flex;font-weight:600;padding:10px 2px}
+ #proofs,#catSummary{scroll-margin-top:40px}
+}
+@media print{#printWidth{display:none!important}}

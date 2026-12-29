@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 root = Path.cwd().as_uri() + '/'
 urls = {e.text for e in ElementTree.parse('sitemap.xml').findall('.//{*}loc')}
-assert len(urls)==len(list(Path.cwd().glob('*.html')))==10
+assert len(urls)==len(list(Path.cwd().glob('*.html')))==12
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     p = b.new_page(viewport={'width':320,'height':850})
@@ -18,15 +18,33 @@ with sync_playwright() as pw:
     for file in Path.cwd().glob('*.html'):
         p.goto(file.as_uri())
         assert p.get_attribute('link[rel=canonical]','href') in urls
-        assert p.locator('nav a').count()==10 and p.locator('nav [aria-current]').count()==1
-        assert len(set(p.locator('nav a').evaluate_all('nodes=>nodes.map(a=>a.href)')))==10
+        assert p.locator('nav a').count()==12 and p.locator('nav [aria-current]').count()==1
+        assert len(set(p.locator('nav a').evaluate_all('nodes=>nodes.map(a=>a.href)')))==12
         assert p.locator('nav [aria-current]').get_attribute('href')==file.name
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         for href in p.locator('a[href]').evaluate_all('links=>links.map(a=>a.getAttribute("href"))'):
             url=urlsplit(href)
             if not url.hostname and url.path: assert Path(url.path).is_file(),href
     p.goto(root+'index.html')
+    assert p.evaluate('''()=>{
+      const cases=[...document.querySelectorAll('[data-inches]')]
+      for(const tr of cases){
+        const cm=Number(tr.dataset.inches)*2.54
+        const keys=['leather','velvet','vegan','plaid','reflective','cowhide','floral']
+        const cells=[...tr.querySelectorAll('td')]
+        if(cells.length!==keys.length) throw Error('missing size column')
+        keys.forEach((key,i)=>{
+          const item=products.find(p=>p.key===key)
+          const sizes=matchingSizes(item,cm).map(hit=>hit.split(' ')[0]).join('/')||'—'
+          if(cells[i].textContent!==sizes) throw Error(key+' size for '+cm)
+        })
+      }
+      return cases.length
+    }''')==9
     p.select_option('#unit','cm')
+    for n,expected in [(33.49,0),(33.5,1),(35,2),(62,2),(62.01,0)]:
+        p.fill('#measure',str(n))
+        assert p.locator('#matches .preview[href$="floral"],#matches .preview[href$="cowhide"]').count()==expected
     p.fill('#measure','23.5')
     assert 'Waterproof' not in p.inner_text('#matches')
     p.fill('#measure','23')
@@ -52,7 +70,7 @@ with sync_playwright() as pw:
         }
       }
       return ids.size
-    }""")==127
+    }""")==145
     img=p.locator('#portrait').screenshot()
     fixture={'name':'private.png','mimeType':'image/png','buffer':img}
     p.set_input_files('#file',fixture)
@@ -103,7 +121,7 @@ with sync_playwright() as pw:
     p.fill('#tagName','PRIVATE')
     assert p.evaluate("""()=>{
       const ids=new Set()
-      for(const o of $('shape').options)for(const f of $('finish').options)for(const font of $('lettering').options){
+      for(const o of Array.from($('shape').options).filter(opt=>opt.value!=='round'))for(const f of $('finish').options)for(const font of $('lettering').options){
         $('shape').selectedIndex=o.index
         $('finish').value=f.value
         $('lettering').value=font.value
@@ -115,6 +133,82 @@ with sync_playwright() as pw:
       }
       return ids.size
     }""")==144
+    assert p.evaluate("""()=>{
+      $('shape').value='round'
+      $('shape').onchange()
+      const ids=new Set()
+      for(const s of $('roundStyle').options)for(const c of $('roundColor').options){
+        $('roundStyle').value=s.value
+        $('roundColor').value=c.value
+        $('roundColor').onchange()
+        const url=new URL($('tagOrder').href)
+        const id=url.searchParams.get('variant')
+        if(id!==tagOptions.round.rows[s.value][c.value] || url.origin+url.pathname!==tagOptions.round.url || url.href.includes('PRIVATE'))throw Error('Round tag mismatch')
+        ids.add(id)
+      }
+      return ids.size
+    }""")==24
+    assert p.is_hidden('#classicFields') and '25 mm' in p.inner_text('#tagDimensions')
+    assert 'PRIVATE' not in p.evaluate('JSON.stringify(cardData())')
+    p.goto(root+'cat-collar-harness-size-calculator.html')
+    p.click('#catSample')
+    assert p.locator('#catMatches a').count()==4
+    p.select_option('#catUnit','in')
+    assert p.locator('#catMatches a').count()==4
+    p.select_option('#catUnit','cm')
+    assert p.evaluate("""()=>{
+      const ids=new Set()
+      for(const row of document.querySelectorAll('#catMatches .hMatch')){
+        const data=catOptions[row.dataset.product]
+        const sel=row.querySelector('select')
+        for(const color of sel.options){
+          sel.value=color.value
+          sel.onchange()
+          for(const a of row.querySelectorAll('a')){
+            const url=new URL(a.href),id=url.searchParams.get('variant')
+            if(url.origin+url.pathname!==data.url || !Object.values(data.rows[color.value]).includes(id))throw Error('Cat variant mismatch')
+            ids.add(id)
+          }
+        }
+      }
+      return ids.size
+    }""")==26
+    for n,c,count in [(19.99,19.99,0),(20,20,3),(30,53,3),(30.01,53.01,0),(24,31.99,3),(24,32.01,3)]:
+        p.fill('#catNeck',str(n))
+        p.fill('#catChest',str(c))
+        assert p.locator('#catMatches a').count()==count
+    p.click('#catReset')
+    assert not p.locator('#catMatches a').count()
+    p.goto(root+'pet-id-text-generator.html')
+    p.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>{window.copied=s}}})")
+    p.fill('#batchNames','Fafa\nPRIVATE <img>\nDomi')
+    p.fill('#sharedNumber','202-555-0108')
+    assert p.locator('.proof').count()==3 and not p.locator('.proof img').count()
+    for fmt,sep in [('pair','\n'),('strip','  '),('sides','\n')]:
+        p.select_option('#batchFormat',fmt)
+        p.locator('.proof button').nth(1).click()
+        assert p.evaluate('window.copied')=='PRIVATE <img>'+sep+'202-555-0108'
+        assert not p.locator('a[href*="PRIVATE"],a[href*="0108"]').count()
+    p.click('#copyAll')
+    assert len(p.evaluate('window.copied').split('\n\n'))==3
+    p.click('#batchClear')
+    assert p.is_disabled('#copyAll') and not p.locator('.proof').count()
+    p.goto(root+'dog-collar-try-on.html?style=velvet&color=Lake%20Blue&size=M')
+    original=parse_qs(urlsplit(p.get_attribute('#buy','href')).query)['variant']
+    p.click('#etch')
+    p.wait_for_selector('#order')
+    assert p.input_value('#engraveColor')=='Lake Blue' and p.input_value('#engraveSize')=='M'
+    assert parse_qs(urlsplit(p.get_attribute('#order','href')).query)['variant']==original
+    p.fill('#pet','PRIVATE')
+    p.fill('#phone','202-555-0108')
+    assert not p.locator('a[href*="PRIVATE"],a[href*="0108"]').count()
+    p.select_option('#styleChoice',label='Cowhide collar')
+    assert 'variant=' not in p.get_attribute('#order','href')
+    p.select_option('#engraveSize','L')
+    p.click('#backToPhoto')
+    p.wait_for_selector('#buy')
+    assert p.input_value('#fit')=='L' and p.input_value('#model')=='cowhide'
+    assert 'PRIVATE' not in p.url and '0108' not in p.url
     p.goto(root+'lost-pet-poster-maker.html')
     assert p.is_disabled('#save')
     p.set_input_files('#file',fixture)
@@ -130,4 +224,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     assert all(u.startswith('https://cdn.shopify.com/') and 'private' not in u.lower() and '0108' not in u for u in requests)
     b.close()
-print('10 pages, 339 selectable variants, boundary checks, local photo and poster exports passed')
+print('12 pages, 407 selectable variants, boundary checks, local photo and poster exports passed')
