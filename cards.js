@@ -132,6 +132,8 @@ function cardData() {
       [h.textContent,h.nextElementSibling.textContent])
     return rows.length ? [$('converted').textContent,rows] : null
   }
+  if ($('tags') && $('shape').value==='medal') return ['Bronze paw ID tag',[
+    ['Front','Name ribbon'],['Back','Phone and optional message'],['Diameter','30 mm']]]
   if ($('tags') && $('shape').value==='round') return ['Round ID tag',[
     ['Front',$('roundStyle').value],['Color',$('roundColor').value],['Back','Silver tone · 25 mm']]]
   if ($('tags')) return ['Pet ID tag',[
@@ -243,3 +245,4 @@ share.onclick=async()=>{
   }
 }
 }
+

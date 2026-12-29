@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pet collar engraving preview | DarkPawPet</title>
-<meta name="description" content="Try a name and number on seven collars. Compare a single reflective line with two lines on a buckle or nameplate.">
+<meta name="description" content="Try a name and number on nine dog and cat collars. Compare a single reflective line with two lines on a buckle or nameplate.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://tools.darkpawpet.com/pet-collar-engraving-preview.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pet collar engraving preview | DarkPawPet">
-<meta property="og:description" content="Try a name and number on seven collars. Compare a single reflective line with two lines on a buckle or nameplate.">
+<meta property="og:description" content="Try a name and number on nine dog and cat collars. Compare a single reflective line with two lines on a buckle or nameplate.">
 <meta property="og:url" content="https://tools.darkpawpet.com/pet-collar-engraving-preview.html">
 <link rel="stylesheet" href="tools.css?v=7">
+<script defer src="catOptions.js?v=6"></script>
 <script defer src="collarOptions.js?v=6"></script>
-<script defer src="lettering.js?v=11"></script>
-<script defer src="tools.js?v=11"></script>
-<script defer src="cards.js?v=6"></script>
+<script defer src="lettering.js?v=12"></script>
+<script defer src="tools.js?v=12"></script>
+<script defer src="cards.js?v=7"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="stylesheet" href="/brand.css?v=11">
+<link rel="stylesheet" href="metal.css?v=1">
 <script defer src="/network.js?v=11"></script>
 </head>
 <body data-site="tools">
@@ -27,7 +29,7 @@
 <main>
 <div class="kicker">FREE PET TOOLS</div>
 <h1>Pet collar engraving preview</h1>
-<p class="intro">Try a name and phone number on a buckle, plate or reflective strip. Switch styles to compare the layout.</p>
+<p class="intro">Compare your pet’s name on a buckle, a riveted plate or a cat collar. Switch styles without retyping.</p>
 <nav aria-label="Tools">
 <a data-id="size" href="/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="9" ry="5"/><path d="M3 10v4c0 7 18 7 18 0v-4M8 14v4M12 15v4M16 14v4"/></svg><span>Size finder</span></a>
 <a data-id="width" href="dog-collar-width-guide.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v5M10 7v3M14 7v5M18 7v3"/></svg><span>Width</span></a>
@@ -52,7 +54,8 @@
 <label for="pet">Pet name</label><input id="pet" autocomplete="off" placeholder="Shining"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="off" placeholder="202-555-0146"><p><small>Only the selected product options go to the store. Enter your text again before adding to cart.</small></p><a class="cta" id="order" hidden>View this style ↗</a>
 <p><a id="backToPhoto" href="dog-collar-try-on.html">See this color on a photo →</a></p>
 </div>
-<div class="stage"><noscript>Enable JavaScript for a live preview.</noscript><div class="kicker">ENGRAVING PREVIEW</div><b id="place"></b><div id="hardware" hidden><img id="metalPhoto" alt="" width="1024" height="1024" decoding="async"><svg viewBox="0 0 1024 1024" aria-hidden="true" text-anchor="middle"><text id="etchName"></text><text id="etchNumber"></text></svg></div><div class="strap"><div class="seam"><div class="plate"><svg role="img" aria-label="Two-line engraving mockup" viewBox="0 0 240 78" fill="currentColor" text-anchor="middle"><text id="topLine" x="120" y="32" font-weight="bold"></text><text id="bottomLine" x="120" y="66"></text></svg></div></div></div><small aria-live="polite" id="hint"></small><small>Simulated lettering. The finish, font and scale may vary on your collar.</small></div></div><div class="pane" style="padding-top:0"><p class="guide"><a href="https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar">What should you engrave on a collar?</a> See examples for two short lines.</p><p>Prefer a separate tag? <a href="pet-id-tag-engraving.html">Preview pet ID tags</a> or <a href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats">view personalized pet ID tags</a>.</p></div></section>
+<div class="stage"><noscript>Enable JavaScript for a live preview.</noscript><div class="kicker">ENGRAVING PREVIEW</div><b id="place"></b><div class="etch-view" hidden><svg role="img" text-anchor="middle" overflow="hidden"><image x="0" y="0"/><text class="name"></text><text></text><text></text></svg></div>
+<small id="metalError" hidden>Image unavailable. The name goes on the front ribbon and contact details on the back.</small><div class="strap"><div class="seam"><div class="plate"><svg role="img" aria-label="Two-line engraving mockup" viewBox="0 0 240 78" fill="currentColor" text-anchor="middle"><text id="topLine" x="120" y="32" font-weight="bold"></text><text id="bottomLine" x="120" y="66"></text></svg></div></div></div><small aria-live="polite" id="hint"></small><small>Simulated from product photos. Finish, font and scale may vary.</small></div></div><div class="pane" style="padding-top:0"><p class="guide"><a href="https://darkpawpet.com/blogs/pet-guides/what-to-engrave-on-a-dog-collar">What should you engrave on a collar?</a> See examples for two short lines.</p><p>Prefer a separate tag? <a href="pet-id-tag-engraving.html">Preview pet ID tags</a> or <a href="https://darkpawpet.com/products/personalized-pet-tags-for-dogs-cats">view personalized pet ID tags</a>.</p></div></section>
 <div id="shareBar" hidden><div><b>Keep your results</b><small id="privacy"></small></div>
 <div class="samples"><button id="saveCard">Save image</button><button id="shareCard">Share</button></div>
 <small role="status" id="shareStatus"></small><input id="shareUrl" readonly hidden aria-label="Tool link"></div>

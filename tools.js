@@ -170,15 +170,21 @@ if ($('compare')) {
 }
 
 if ($('engrave')) {
+  // Cat variants are one adjustable size. Keep them out of the dog fit calculators.
+  for(const [key,name,metal] of [['honeycomb','Honeycomb cat collar','Gold-tone cat plate'],['paw','Reflective cat collar','Silver-tone cat plate']]){
+    products.push({...catOptions[key],name,metal,detail:'Breakaway cat collar',sizes:['one'],ranges:[[20,30]],color:'#e995a6'})
+  }
   const fromNames=restoreIdea($('pet'))
   const choice = $('styleChoice')
   products.forEach((p,i) => choice.add(new Option(p.name,i)))
   const pickedColor=$('engraveColor'), pickedSize=$('engraveSize')
   function setOptions(carry) {
     const p=products[choice.selectedIndex]
-    const colors=Object.keys(collarOptions[p.key])
+    const colors=Object.keys(p.rows || collarOptions[p.key])
     pickedColor.replaceChildren(...colors.map(c=>new Option(c,c)))
     pickedSize.replaceChildren(new Option('Choose size',''),...p.sizes.map(s=>new Option(s,s)))
+    pickedSize.closest('label').hidden=!!p.rows
+    if(p.rows) pickedSize.value='one'
     if(carry) {
       const params=new URLSearchParams(location.search)
       if(colors.includes(params.get('color'))) pickedColor.value=params.get('color')
@@ -195,7 +201,7 @@ if ($('engrave')) {
   function preview(){
    const p=products[$('styleChoice').selectedIndex]
    const color=pickedColor.value, size=pickedSize.value
-   const url = catalogPhoto(p,color,size) + '&width=320'
+   const url = (p.rows ? catPhotos[p.key][color] : catalogPhoto(p,color,size)) + '&width=320'
    if (productPhoto.src !== url) {
      productPhoto.closest('button').hidden = false
      productPhoto.src = url
@@ -204,18 +210,20 @@ if ($('engrave')) {
      $('styleInfo').textContent = p.detail + ' · ' + p.metal
    }
    $('order').hidden = false
-   const variant=collarOptions[p.key][color]?.[size]
+   const variant=(p.rows || collarOptions[p.key])[color]?.[size]
    const params=new URLSearchParams({style:p.key,color})
    if(variant) params.set('size',size)
-   $('backToPhoto').href='dog-collar-try-on.html?'+params.toString()
+   $('backToPhoto').href=p.rows?'cat-collar-harness-size-calculator.html':'dog-collar-try-on.html?'+params.toString()
+   $('backToPhoto').textContent=p.rows?'Check your cat’s fit →':'See this color on a photo →'
    $('engraveFit').textContent=variant?'Neck range · '+p.ranges[p.sizes.indexOf(size)].join('–')+' cm':'Choose a size to open the exact color and size.'
-   $('order').textContent = variant ? 'View '+color+' · '+size+' in store ↗' : 'View all '+p.name.toLowerCase()+' options ↗'
+   $('order').textContent = variant ? 'View '+color+(p.rows?'':' · '+size)+' in store ↗' : 'View all '+p.name.toLowerCase()+' options ↗'
    document.querySelector('.plate').classList.toggle('buckle', p.metal === 'Buckle')
    $('order').href=link(p,'engraving')+(variant?'?variant='+variant:'')
    $('place').textContent=p.name+' · '+p.metal
    document.querySelector('.strap').style.setProperty('--strap',shades[color] || p.color)
    document.querySelector('.plate').classList.toggle('brushed',p.key === 'plaid')
    const strip = p.key === 'reflective'
+   document.querySelector('.strap').hidden=false
    const plate = document.querySelector('.plate')
    plate.classList.toggle('strip',strip)
    plate.querySelector('svg').setAttribute('viewBox',strip?'0 18 240 42':'0 0 240 78')
@@ -234,7 +242,8 @@ if ($('engrave')) {
    node.setAttribute('font-size',base*scale)
    if(scale<.72)tight=true
    }
-   tight=drawHardware(p.key,$('topLine').textContent,$('bottomLine').textContent,tight)
+   const small=engravePhoto(p.key,[$('topLine').textContent,$('bottomLine').textContent],$('place').textContent,document.querySelector('.strap'))
+   if(!strip)tight=small
    $('hint').textContent=tight?'Text looks crowded. Try a shorter line.':''
   }
   for (const key of ['pet','phone']) $(key).oninput = preview
@@ -301,7 +310,7 @@ if ($('tags')) {
   const bone = 'M4 50 C-9 14 13 -21 23 19 H77 C87 -21 109 14 96 50 C109 86 87 121 77 81 H23 C13 121 -9 86 4 50Z'
   const outlines = {
     bone, paw:bone,
-    round:'M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z',
+    medal:'',round:'M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z',
     fish:'M0 50 C13 -9 55 -14 77 31 L99 10 Q92 50 99 90 L77 69 C55 114 13 109 0 50 Z',
     cat:'M6 42 L5 7 Q5 0 11 4 L33 19 Q50 15 67 19 L89 4 Q95 0 95 7 L94 42 C118 116 -18 116 6 42Z'
   }
@@ -314,8 +323,15 @@ if ($('tags')) {
   function updateTagLink() {
     const option = shape.selectedOptions[0].dataset
     const round=option.shape==='round'
-    $('classicFields').hidden=round
+    const medal=option.shape==='medal'
+    $('messageFields').hidden=$('sideKey').hidden=!medal
+    $('classicFields').hidden=round || medal
     $('roundFields').hidden=!round
+    if(medal){
+      $('tagOrder').href='https://darkpawpet.com/products/personalized-antique-bronze-paw-print-dog-id-tag?variant=68937715122266'
+      $('tagOrder').textContent='View double-sided bronze tag ↗'
+      return
+    }
     if(round) {
       const style=$('roundStyle').value, color=$('roundColor').value
       const product=tagOptions.round
@@ -347,13 +363,15 @@ if ($('tags')) {
     $('silhouette').setAttribute('transform','translate('+left+' '+top+') scale('+width/100+' '+height/100+')')
     $('outline').setAttribute('d',outlines[key])
     const round=key==='round'
-    const surface=round?'Silver-tone back':finish.selectedOptions[0].text
+    const medal=key==='medal'
+    const surface=medal?'Antique bronze':round?'Silver-tone back':finish.selectedOptions[0].text
     $('outline').setAttribute('fill','url(#'+(round?'silver':finish.value)+')')
     $('pawMarks').setAttribute('visibility', key === 'paw' ? 'visible' : 'hidden')
     const x = left + width * (key === 'fish' ? .435 : .5)
     const y = top + height * (key === 'cat' ? .56 : .5)
-    const available = width * ({bone:.79,paw:.525,fish:.64,cat:.79,round:.84}[key])
-    const example = !name && !phone
+    const available = width * ({bone:.79,paw:.525,fish:.64,cat:.79,medal:.8,round:.84}[key])
+    const note=medal?$('tagNote').value.trim():''
+    const example = !name && !phone && !note
     const rows = example ? [nameInput.placeholder, phoneInput.placeholder] : [name, phone]
     let tight = false
     for (const [j,id] of ['tagTop','tagBottom'].entries()) {
@@ -367,35 +385,49 @@ if ($('tags')) {
       node.setAttribute('font-size',size*scale)
       if (scale < .72) tight = true
     }
+    if(medal)rows.push(example?$('tagNote').placeholder:note)
+    tight=engravePhoto(round||medal?key:finish.value+key,rows,option.text+', '+surface,$('tagArt'))
     $('tagArt').setAttribute('aria-label',option.text + ', ' + surface + ', ' + rows.join(' '))
     $('tagChoice').textContent = surface + ' · ' + option.text
-    $('tagDimensions').textContent = round?'25 mm diameter · 0.98 in · 8 g':w+' × '+h+' mm · '+(w/25.4).toFixed(2)+' × '+(h/25.4).toFixed(2)+' in'
-    $('crowded').textContent = tight ? 'Text looks small. Compare a larger tag or a shorter name.' : (example ? 'Sample text' : '')
+    $('tagDimensions').textContent = medal?'30 mm diameter · 1.18 in':round?'25 mm diameter · 0.98 in · 8 g':w+' × '+h+' mm · '+(w/25.4).toFixed(2)+' × '+(h/25.4).toFixed(2)+' in'
+    $('crowded').textContent = tight ? 'Text looks small. Try shorter text or a larger tag.' : (example ? 'Sample text' : '')
     manual.hidden = true
     manual.value = ''
+    copy.textContent=note?'Copy all lines':'Copy both lines'
     copy.disabled = !name || !phone
     status.textContent = copy.disabled ? 'Fill in both lines to copy your text.' : 'Check every digit before copying.'
   }
-  for (const field of [nameInput, phoneInput]) field.oninput = drawTag
-  if(location.hash==='#round') shape.value='round'
+  for (const field of [nameInput, phoneInput,$('tagNote')]) field.oninput = drawTag
+  function tagHash(){
+    const preset=location.hash.slice(1)
+    if(!['round','medal','bronze','cat','fish','bone','paw'].includes(preset))return
+    const key=preset==='bronze'?'medal':preset
+    shape.value=shape.querySelector('[data-shape='+key+']').value
+    requestAnimationFrame(()=>$('tags').scrollIntoView({block:'start'}))
+  }
+  tagHash()
+  document.querySelector('a[href="#medal"]').addEventListener('click',()=>{if(location.hash==='#medal'){tagHash();drawTag()}})
+  window.addEventListener('hashchange',()=>{tagHash();drawTag()})
   for (const select of [shape, finish, $('roundStyle'), $('roundColor')]) select.onchange = drawTag
   $('resetTag').onclick = () => {
-    nameInput.value = phoneInput.value = ''
+    nameInput.value = phoneInput.value = $('tagNote').value = ''
     drawTag()
     nameInput.focus()
   }
   copy.onclick = async () => {
     const current = version
-    const value = lines().join('\n')
+    const parts=lines()
+    if(shape.value==='medal' && $('tagNote').value.trim())parts.push($('tagNote').value.trim())
+    const value=parts.join('\n')
     try {
       await navigator.clipboard.writeText(value)
-      if (version === current) status.textContent = 'Both lines copied to your clipboard.'
+      if (version === current) status.textContent = 'Engraving copied to your clipboard.'
     } catch {
       if (version !== current) return
       manual.value = value
       manual.hidden = false
       manual.select()
-      status.textContent = 'Select and copy the two lines below.'
+      status.textContent = 'Select and copy the text below.'
     }
   }
   drawTag()

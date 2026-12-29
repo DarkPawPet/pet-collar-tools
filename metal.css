@@ -1,0 +1,37 @@
+/* The image and the lettering use the same coordinate space at every viewport size. */
+.etch-view {margin:16px auto;width:94%;max-width:545px;isolation:isolate;
+  overflow:hidden;border-radius:18px;background:#f6f2eb;box-shadow:0 1px 0 #663e1610}
+.etch-view[hidden],#tagArt[hidden],#tags [hidden],#engrave [hidden]{display:none!important}
+.etch-view svg{display:block;width:100%;height:auto;overflow:hidden}
+.etch-view text {font-family:Arial,sans-serif;font-weight:540;fill:#2e241e;
+  mix-blend-mode:multiply;text-rendering:geometricPrecision;opacity:.92;
+  text-shadow:0 -0.5px .6px #25180677,0 1px .7px #fff9}
+.etch-view .name{font-weight:650}
+.etch-view .silver-face text{fill:#242427}
+#tagStage {background:#f3ede2}
+#tagStage .etch-view {max-width:416px;margin-block:8px}
+#tagStage .etch-view[data-face=medal] {max-width:530px}
+#engrave .etch-view:is([data-face=honeycomb],[data-face=paw]){max-width:360px}
+#tagStage .kicker,#engrave .kicker{letter-spacing:.13em}
+#tagStage #crowded:empty,#engrave #hint:empty{display:none}
+#tagStage #crowded,#engrave #hint{color:#794522;font-weight:600}
+#tags .face-key {font-size:13px;color:#524632;font-weight:600}
+#tags .face-key[hidden]{display:none}
+@media(max-width:700px){
+  .etch-view {margin:10px auto;border-radius:13px}
+  #tagStage .etch-view:not([data-face=medal]),#engrave .etch-view:is([data-face=honeycomb],[data-face=paw]) {max-width:277px}
+  #engrave .stage small,#tagStage small{font-size:12px;line-height:1.4}
+  #tags .pane input,#tags .pane select,#engrave .pane input,#engrave .pane select{font-size:16px}
+}
+.magnify{align-self:center;background:none;border:0;color:#234c41;text-decoration:underline;text-underline-offset:4px;font:600 14px Arial,sans-serif;padding:10px 16px;margin:-5px 0 6px}
+.etch-view[hidden]+.magnify{display:none}
+#engraving-detail .etch-view{width:100%;max-width:none;margin:0;overflow:auto;max-height:72vh;text-align:center}
+#engraving-detail svg{width:100%;max-width:100%;margin:auto}
+#engraving-detail strong{display:block;background:#fffdf7;padding:6px}
+#engraving-detail strong+svg{max-width:380px}
+#engraving-detail .etch-view>svg:only-child{min-width:495px}
+@media print{.magnify{display:none}}
+@media(min-width:720px){
+  #engraving-detail .etch-view:has(strong){display:grid;grid-template-columns:1fr 1fr}
+  #engraving-detail .etch-view strong{grid-row:1}
+}

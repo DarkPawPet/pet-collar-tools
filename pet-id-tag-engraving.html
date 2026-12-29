@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pet ID tag engraving preview | DarkPawPet</title>
-<meta name="description" content="Preview a name and number on seven ID tag options, including a 25 mm round tag. Compare shapes, choose a design and copy the two lines.">
+<meta name="description" content="Try a name and phone number on gold and silver pet tags, a round tag or a double-sided bronze paw tag.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://tools.darkpawpet.com/pet-id-tag-engraving.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pet ID tag engraving preview | DarkPawPet">
-<meta property="og:description" content="Preview a name and number on seven ID tag options, including a 25 mm round tag. Compare shapes, choose a design and copy the two lines.">
+<meta property="og:description" content="Try a name and phone number on gold and silver pet tags, a round tag or a double-sided bronze paw tag.">
 <meta property="og:url" content="https://tools.darkpawpet.com/pet-id-tag-engraving.html">
 <link rel="stylesheet" href="tools.css?v=7">
 <script defer src="tagOptions.js?v=6"></script>
-<script defer src="lettering.js?v=11"></script>
-<script defer src="tools.js?v=11"></script>
-<script defer src="cards.js?v=6"></script>
+<script defer src="lettering.js?v=12"></script>
+<script defer src="tools.js?v=12"></script>
+<script defer src="cards.js?v=7"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/pet-id-tags-gold-silver-shape-selection.png?v=1798202079&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="stylesheet" href="/brand.css?v=11">
+<link rel="stylesheet" href="metal.css?v=1">
 <script defer src="/network.js?v=11"></script>
 </head>
 <body data-site="tools">
@@ -27,7 +28,7 @@
 <main>
 <div class="kicker">FREE PET TOOLS</div>
 <h1>Pet ID tag engraving preview</h1>
-<p class="intro">Try a name and number on seven tag options. Compare the engraved surface and choose a design.</p>
+<p class="intro">Try your text on gold and silver tags, a round tag or both sides of the bronze paw tag.</p>
 <nav aria-label="Tools">
 <a data-id="size" href="/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="9" ry="5"/><path d="M3 10v4c0 7 18 7 18 0v-4M8 14v4M12 15v4M16 14v4"/></svg><span>Size finder</span></a>
 <a data-id="width" href="dog-collar-width-guide.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v5M10 7v3M14 7v5M18 7v3"/></svg><span>Width</span></a>
@@ -55,6 +56,7 @@
 <option data-shape="fish" data-w="38" data-h="24">Fish · 38 × 24 mm</option>
 <option data-shape="cat" data-w="30" data-h="30">Cat head · 30 × 30 mm</option>
 <option value="round" data-shape="round" data-w="25" data-h="25">Round · 25 mm</option>
+<option value="medal" data-shape="medal" data-w="30" data-h="30">Bronze paw · 30 mm · double-sided</option>
 </select>
 <div id="roundFields" hidden>
 <div class="optionsRow">
@@ -71,6 +73,7 @@
 </div>
 <label for="tagName">Pet name</label><input id="tagName" autocomplete="off" placeholder="Shining">
 <label for="tagPhone">Contact phone</label><input id="tagPhone" type="tel" autocomplete="off" placeholder="202-555-0146">
+<div id="messageFields" hidden><label for="tagNote">Short message on back (optional)</label><input id="tagNote" autocomplete="off" placeholder="Please call"><small>Front ribbon for the name. Back for a number and a short message.</small></div>
 <div class="samples"><button id="copyTag" disabled>Copy both lines</button><button id="resetTag">Clear</button></div>
 <small id="copied" role="status">Enter both lines to copy. Your text stays on this page unless you copy it.</small>
 <textarea id="manual" readonly aria-label="Text to copy" hidden></textarea>
@@ -81,6 +84,8 @@
 <div class="stage" id="tagStage">
 <div class="kicker">ENGRAVING PREVIEW</div>
 <noscript>Enable JavaScript for a live preview.</noscript>
+<div class="etch-view" hidden><svg role="img" text-anchor="middle" overflow="hidden"><image x="0" y="0"/><text class="name"></text><text></text><text></text></svg></div>
+<small id="metalError" hidden>Image unavailable. The name goes on the front ribbon and contact details on the back.</small><span class="face-key" hidden id="sideKey">Left · Front &nbsp; / &nbsp; Right · Back</span>
 <svg viewBox="0 0 340 220" id="tagArt" role="img" aria-label="Example ID tag">
 <defs>
 <linearGradient id="silver" x2="0.9" y2="0.6"><stop stop-color="#9ca3aa"/><stop offset=".38" stop-color="#fff"/><stop offset=".8" stop-color="#c0c9ce"/><stop offset="1" stop-color="#f4f3ef"/></linearGradient>
@@ -92,10 +97,10 @@
 </svg>
 <b id="tagDimensions"></b>
 <small id="crowded" role="status"></small>
-<small>Illustration only. Check the selected design on the product page. The final font and spacing may differ.</small>
+<small>Simulated from product photos. Font, spacing and finish may vary. Shown enlarged.</small>
 </div></div></section>
 <div class="notes"><h2 id="bronze">Need room for a short message?</h2>
-<p>The <a href="https://darkpawpet.com/products/personalized-antique-bronze-paw-print-dog-id-tag?variant=68937715122266">30 mm bronze-tone paw tag ↗</a> has a name ribbon on the front and space for a number and a short message on the back. The preview above is for the single-face layouts.</p>
+<p>The <a href="https://darkpawpet.com/products/personalized-antique-bronze-paw-print-dog-id-tag?variant=68937715122266">30 mm bronze-tone paw tag ↗</a> has a name ribbon on the front and space for a number and a short message on the back. <a href="#medal">Preview both sides</a>.</p>
 <p><a href="pet-id-text-generator.html">Prepare engraving for several pets</a> with one contact number.</p>
 <p>Making a notice for a missing pet? <a href="lost-pet-poster-maker.html">Create a printable poster</a>.</p></div>
 <div id="shareBar" hidden><div><b>Keep your results</b><small id="privacy"></small></div>
