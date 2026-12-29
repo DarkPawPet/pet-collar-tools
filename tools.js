@@ -118,7 +118,7 @@ if ($('size')) {
           const [lo, hi] = p.ranges[p.sizes.indexOf(label)]
           return '<small>' + label + ' · tighten ' + +(cm-lo).toFixed(2) + ' cm / loosen ' + +(hi-cm).toFixed(2) + ' cm</small>'
         }).join('') : ''}
-        <a class="preview" href="pet-collar-engraving-preview.html#style-${p.key}" aria-label="Preview engraving on ${p.name}">Preview engraving →</a>
+        ${hits.map(hit => { const size = hit.split(" ")[0]; return `<a class="preview" href="pet-collar-engraving-preview.html?size=${encodeURIComponent(size)}#style-${p.key}" aria-label="Preview engraving on ${p.name}, size ${size}">Preview engraving (${size}) →</a>` }).join(" ")}
         <div class="tryLinks">${hits.map(hit => {
           const s = hit.split(' ')[0]
           return `<a href="dog-collar-try-on.html?style=${p.key}&amp;size=${s}">Try ${s} in color →</a>`
