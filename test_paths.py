@@ -30,7 +30,7 @@ with sync_playwright() as pw:
       const cases=[...document.querySelectorAll('[data-inches]')]
       for(const tr of cases){
         const cm=Number(tr.dataset.inches)*2.54
-        const keys=['leather','velvet','vegan','plaid','reflective','cowhide','floral']
+        const keys=['leather','velvet','vegan','plaid','reflective','cowhide','floral','starry']
         const cells=[...tr.querySelectorAll('td')]
         if(cells.length!==keys.length) throw Error('missing size column')
         keys.forEach((key,i)=>{
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
         }
       }
       return ids.size
-    }""")==145
+    }""")==170
     img=p.locator('#portrait').screenshot()
     fixture={'name':'private.png','mimeType':'image/png','buffer':img}
     p.set_input_files('#file',fixture)
@@ -209,6 +209,12 @@ with sync_playwright() as pw:
     p.wait_for_selector('#buy')
     assert p.input_value('#fit')=='L' and p.input_value('#model')=='cowhide'
     assert 'PRIVATE' not in p.url and '0108' not in p.url
+    p.goto(root+'pet-collar-engraving-preview.html#style-starry')
+    assert p.is_visible('#starryFontNote')
+    for color, expected in {"Green":"69008676061274","Red":"69008676225114","Pink":"69008676388954","Blue":"69008676552794","Beige":"69008676716634"}.items():
+        p.select_option('#engraveColor',color)
+        p.select_option('#engraveSize','XL')
+        assert parse_qs(urlsplit(p.get_attribute('#order','href')).query)['variant']==[expected]
     p.goto(root+'lost-pet-poster-maker.html')
     assert p.is_disabled('#save')
     p.set_input_files('#file',fixture)
@@ -224,4 +230,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     assert all(u.startswith('https://cdn.shopify.com/') and 'private' not in u.lower() and '0108' not in u for u in requests)
     b.close()
-print('12 pages, 407 selectable variants, boundary checks, local photo and poster exports passed')
+print('12 pages, 432 selectable variants, boundary checks, local photo and poster exports passed')
