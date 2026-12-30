@@ -6,7 +6,8 @@ const products = [
   {"name": "Cowhide collar", "detail": "Brown cowhide · contrast stitching", "metal": "Buckle", "color": "#68341e", "url": "https://darkpawpet.com/products/genuine-leather-dog-collar-quick-release-buckle", "ranges": [[35, 45], [38, 52], [40, 62]], "key": "cowhide", "widths": [15, 20, 25], "sizes": ["S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-genuine-leather-quick-release-dog-collar-f3ede2-featured.png?v=1797821092"},
   {"name": "Waterproof reflective", "detail": "PVC · single line", "metal": "Reflective strip", "color": "#e38f9f", "url": "https://darkpawpet.com/products/personalized-waterproof-reflective-dog-collar", "ranges": [[15, 23], [24, 33], [30, 43], [38, 58]], "key": "reflective", "widths": [15, 15, 20, 25], "sizes": ["XS", "S", "M", "L"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-reflective-dog-collar-pink-beige-background.png?v=1798371759"},
   {"name": "Floral embossed", "detail": "Padded PU · pin buckle", "metal": "Gold-tone plate", "color": "#764435", "url": "https://darkpawpet.com/products/floral-embossed-dog-collar", "key": "floral", "ranges": [[33.5, 43.5], [43, 53], [52, 62]], "widths": [33, 40, 50], "sizes": ["M", "L", "XL"], "photo": "https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-personalized-floral-dog-collar-hero.png?v=1798510945"},
-  {"name":"Starry velvet collar","detail":"Velvet · gold star pattern · collar only","metal":"Buckle","color":"#244e41","url":"https://darkpawpet.com/products/personalized-starry-velvet-dog-collar","ranges":[[20,30],[25,40],[28,48],[32,55],[38,60]],"key":"starry","widths":[20,20,25,25,25],"sizes":["XS","S","M","L","XL"],"photo":"https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-starry-velvet-collar-hero.png?v=1798593522"}
+  {"name":"Starry velvet collar","detail":"Velvet · gold star pattern · collar only","metal":"Buckle","color":"#244e41","url":"https://darkpawpet.com/products/personalized-starry-velvet-dog-collar","ranges":[[20,30],[25,40],[28,48],[32,55],[38,60]],"key":"starry","widths":[20,20,25,25,25],"sizes":["XS","S","M","L","XL"],"photo":"https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-starry-velvet-collar-hero.png?v=1798593522"},
+  {"name":"Floral walk set","detail":"Floral print · approx. 3.9 ft leash · flower accessory","metal":"Buckle","color":"#93cae7","url":"https://darkpawpet.com/products/personalized-floral-dog-collar-leash-flower-set","ranges":[[19,28],[25,40],[30,50],[39,60]],"key":"floralset","widths":[15,15,20,25],"sizes":["XS","S","M","L"],"photo":"https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-floral-collar-set-cover.png?v=1798614356"}
 ]
 // Color names match the store options. Illustration tones are approximate.
 const shades = {
@@ -66,7 +67,7 @@ if ($('size')) {
       $('breedHeading').textContent = ix < 0 ? 'Use your measurement' :
         breed.selectedOptions[0].text + ' · ' + breed.value
       $('breedPhoto').hidden = ix < 0
-      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all eight charts.' :
+      $('breedAdvice').textContent = ix < 0 ? 'Enter the measured neck size to check all nine charts.' :
         'The ' + breed.value + ' strap adjusts from ' + plaid.ranges[ix].join(' to ') +
         ' cm (' + plaid.ranges[ix].map(x => (x/2.54).toFixed(1)).join('–') + ' in). Check your own dog before choosing.'
       for (const btn of document.querySelectorAll('[data-example]')) {
@@ -245,7 +246,7 @@ if ($('engrave')) {
    if(scale<.72)tight=true
    }
    const small=engravePhoto(p.key,[$('topLine').textContent,$('bottomLine').textContent],$('place').textContent,document.querySelector('.strap'))
-   if(!strip && p.key!=='starry')tight=small
+   if(!strip && p.key!=='starry' && p.key!=='floralset')tight=small
    $('hint').textContent=tight?'Text looks crowded. Try a shorter line.':''
   }
   for (const key of ['pet','phone']) $(key).oninput = preview
