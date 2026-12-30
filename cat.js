@@ -116,7 +116,7 @@
   if(['in','cm'].includes(initial.get('unit')))unit.value=initial.get('unit')
   for(const [key,field] of [['neck',neck],['chest',chest]]){
     const value=Number(initial.get(key))
-    if(Number.isFinite(value)&&value>0&&value<=300)field.value=value
+    if(Number.isFinite(value)&&value>0&&value*(inches()?2.54:1)<=300)field.value=value
   }
   n=toCm(neck)
   c=toCm(chest)
