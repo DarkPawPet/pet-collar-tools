@@ -30,7 +30,7 @@ with sync_playwright() as pw:
       const cases=[...document.querySelectorAll('[data-inches]')]
       for(const tr of cases){
         const cm=Number(tr.dataset.inches)*2.54
-        const keys=['leather','velvet','vegan','plaid','reflective','cowhide','floral','starry']
+        const keys=['leather','velvet','vegan','plaid','reflective','cowhide','floral','starry','floralset']
         const cells=[...tr.querySelectorAll('td')]
         if(cells.length!==keys.length) throw Error('missing size column')
         keys.forEach((key,i)=>{
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
         }
       }
       return ids.size
-    }""")==170
+    }""")==186
     img=p.locator('#portrait').screenshot()
     fixture={'name':'private.png','mimeType':'image/png','buffer':img}
     p.set_input_files('#file',fixture)
