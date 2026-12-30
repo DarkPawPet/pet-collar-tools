@@ -4,29 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free lost pet poster maker | DarkPawPet</title>
-<meta name="description" content="Make a missing dog or cat flyer with a photo, last sighting and contact number. Save a PNG or print it at home.">
+<meta name="description" content="Make a missing dog or cat flyer with a photo, last sighting and phone number. Print with optional tear-off tabs or save a PNG.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://tools.darkpawpet.com/lost-pet-poster-maker.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free lost pet poster maker | DarkPawPet">
-<meta property="og:description" content="Make a missing dog or cat flyer with a photo, last sighting and contact number. Save a PNG or print it at home.">
+<meta property="og:description" content="Make a missing dog or cat flyer with a photo, last sighting and phone number. Print with optional tear-off tabs or save a PNG.">
 <meta property="og:url" content="https://tools.darkpawpet.com/lost-pet-poster-maker.html">
 <link rel="stylesheet" href="tools.css?v=7">
 <script defer src="tools.js?v=11"></script>
 <script defer src="photo.js?v=6"></script>
-<script defer src="poster.js?v=6"></script>
+<script defer src="poster.js?v=7"></script>
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0782/4556/0410/files/darkpawpet-06-shining-personalized-collars.png?v=1797958655&amp;width=1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="stylesheet" href="/brand.css?v=11">
 <script defer src="/network.js?v=11"></script>
+<style>
+#poster .tab-option {display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+#tabs {width:21px;height:21px;margin:0;accent-color:#234c42;flex:none}
+</style>
 </head>
 <body data-site="tools">
 <div class="dp-head" role="banner"><div class="dp-inner"><a class="dp-logo" href="/"><img src="/brand-icon.png" alt="" width="35" height="35" decoding="async">DarkPawPet</a><div class="dp-links" role="navigation" aria-label="DarkPawPet sites"><a href="https://go.darkpawpet.com/">Guides</a><a href="https://tools.darkpawpet.com/" aria-current="true">Tools</a><a href="https://names.darkpawpet.com/">Names</a><a href="https://breeds.darkpawpet.com/">Breeds</a></div><a class="dp-shop" href="https://darkpawpet.com/">Shop collars</a></div></div>
 <main>
 <div class="kicker">FREE PET TOOLS</div>
 <h1>Free lost pet poster maker</h1>
-<p class="intro">Make a missing dog or cat flyer with a photo, last sighting and contact number. Save a PNG or print it at home.</p>
+<p class="intro">Make a missing dog or cat flyer with a photo, last sighting and phone number. Print with optional tear-off tabs or save a PNG.</p>
 <nav aria-label="Tools">
 <a data-id="size" href="/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="9" ry="5"/><path d="M3 10v4c0 7 18 7 18 0v-4M8 14v4M12 15v4M16 14v4"/></svg><span>Size finder</span></a>
 <a data-id="width" href="dog-collar-width-guide.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v5M10 7v3M14 7v5M18 7v3"/></svg><span>Width</span></a>
@@ -48,13 +52,15 @@
 <button id="upload" class="primary">Choose a photo</button>
 <input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
 <small id="photoStatus" role="status">JPG, PNG or WebP up to 20 MB. The photo stays on this device.</small>
-<form id="details" autocomplete="off">
+<form id="details" autocomplete="off" spellcheck="false">
 <label for="animal">Missing pet</label><select id="animal"><option>Dog</option><option>Cat</option><option>Pet</option></select>
 <label for="name">Pet name (optional)</label><input id="name" maxlength="24" placeholder="Pet’s name">
 <label for="where">Area or landmark</label><input id="where" maxlength="45" placeholder="Nearest cross streets or park">
 <label for="when">Date and time</label><input id="when" maxlength="36" placeholder="Include the month and day">
 <label for="marks">Distinctive features (optional)</label><input id="marks" maxlength="58" placeholder="Coat, markings, collar">
 <label for="contact">Public contact number</label><input id="contact" maxlength="26" type="tel" placeholder="Include the area code">
+<label class="tab-option"><input type="checkbox" id="tabs" aria-describedby="tabHint">Add 8 tear-off phone tabs</label>
+<small id="tabHint">Each tab shows the pet type and phone number. After printing, cut up the dashed lines to the dark band.</small>
 </form>
 <p><small>The poster includes your photo and contact details. Use a number you can share publicly and leave out your home address.</small></p>
 <button id="clear">Clear everything</button></div>

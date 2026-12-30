@@ -10,7 +10,7 @@ Free, browser-based tools from [DarkPawPet](https://darkpawpet.com/?utm_source=p
 | Can I prepare ID text for several pets with one number? | [Pet ID text generator](https://tools.darkpawpet.com/pet-id-text-generator.html) |
 | What would a different collar color look like on my dog? | [Virtual collar try-on with a photo](https://tools.darkpawpet.com/dog-collar-try-on.html) |
 | Does the harness fit both chest and neck? | [Harness calculator for four styles](https://tools.darkpawpet.com/dog-harness-size-calculator.html) |
-| How do I make a missing dog or cat flyer? | [Lost pet poster maker](https://tools.darkpawpet.com/lost-pet-poster-maker.html) |
+| How do I print a missing pet flyer with tear-off phone tabs? | [Lost pet poster maker](https://tools.darkpawpet.com/lost-pet-poster-maker.html) |
 | Which sizes include my dog’s measurement? | [Size calculator and 15 breed examples](https://tools.darkpawpet.com/) |
 | What size does the plaid chart suggest for a Yorkie? | [15 breeds and adjustment room](https://tools.darkpawpet.com/dog-collar-size-by-breed.html) |
 | Which collar colors suit my dog? | [8 coat colors and 24 pairings](https://tools.darkpawpet.com/dog-collar-color-picker.html) |
@@ -39,7 +39,7 @@ The products array in tools.js transcribes the linked store charts as of 2026-12
 
 The ID tag options include six shapes and sizes in two finishes, plus the 25 mm round tag with four designs and six colors. The drawings approximate the proportions. The preview uses a sample font. The design number selects the corresponding option at the store. The multi-pet text tool formats up to twelve names with one shared number. Its copy buttons include personal details only as requested. The two-line copy button places the entered name and number on the system clipboard only when requested. Clearing the form leaves the clipboard unchanged.
 
-Previews are illustrative. Photos, contact details, engraving text and body measurements stay out of links. The app uses no persistent storage. Internal links may contain the selected style, color or size. The photo tool draws a movable color band, not a fit prediction. Saved try-on images include the photo. Saved or printed flyers include the photo and all details shown. Both tools process images locally.
+Previews are illustrative. Photos, contact details, engraving text and body measurements stay out of links. The app uses no persistent storage. Internal links may contain the selected style, color or size. The photo tool draws a movable color band, not a fit prediction. Saved try-on images include the photo. Saved or printed flyers include the photo and all details shown. Both tools process images locally. The poster defaults to 1500 × 2000 pixels. Optional tear-off tabs extend the PNG and print preview to 1500 × 2460 with eight copies of the pet type and public number.
 
 The cat calculator treats collar neck girth and harness chest girth independently. Both S and M include a 32 cm chest. Neither collar size nor weight is used to infer a harness neck measurement.
 
@@ -49,7 +49,7 @@ The collar, cat, harness and tag option files are static snapshots of storefront
 Save a 1000 × 1500 PNG locally. The device share sheet can send the card with the tool URL if supported. Otherwise copy the canonical link and attach the image separately. Size cards include the measurement. Engraving and ID tag cards include only style details and omit both lines of personal text. Color suggestions use illustrated approximations of velvet and vegan leather options. The try-on tool can open a specific color and size.
 
 ## Tests
-Run python test.py and python test_paths.py from this directory with Python Playwright and Chromium installed. Set CHROMIUM to your browser executable or install the Playwright Chromium browser.
+Run python test_poster.py for both flyer layouts. Run python test.py and python test_paths.py from this directory with Python Playwright and Chromium installed. Set CHROMIUM to your browser executable or install the Playwright Chromium browser.
 
 ## Photography
 
