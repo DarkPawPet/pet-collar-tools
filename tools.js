@@ -26,6 +26,12 @@ function followLegacyLink() {
   }
 }
 
+const liveColors={cowhide:'brown',starry:'green',vegan:'brown',reflective:'pink'}
+function liveLink(key,color,size,idea=''){
+ if(!Object.hasOwn(liveColors,key))return ''
+ const shade=color?color.toLowerCase().replaceAll(' ','-'):liveColors[key]
+ return 'https://go.darkpawpet.com/#engrave-'+key+'/'+shade+(/^(XS|S|M|L|XL)$/.test(size)?'/size-'+size:'')+(idea?'/'+idea:'')
+}
 function matchingSizes(product, cm) {
   return product.ranges.flatMap(([lo, hi], j) => {
     if (!Number.isFinite(cm) || cm < lo - 1e-9 || cm > hi + 1e-9) return []
@@ -123,7 +129,8 @@ if ($('size')) {
         ${hits.map(hit => { const size = hit.split(" ")[0]; return `<a class="preview" href="pet-collar-engraving-preview.html?size=${encodeURIComponent(size)}#style-${p.key}" aria-label="Preview engraving on ${p.name}, size ${size}">Preview engraving (${size}) →</a>` }).join(" ")}
         <div class="tryLinks">${hits.map(hit => {
           const s = hit.split(' ')[0]
-          return `<a href="dog-collar-try-on.html?style=${p.key}&amp;size=${s}">Try ${s} in color →</a>`
+          const live=liveLink(p.key,'',s)
+          return (live?`<a href="${live}" aria-label="3D preview of ${p.name}, size ${s}">3D try-on · ${s}</a> `:'')+`<a href="dog-collar-try-on.html?style=${p.key}&amp;size=${s}">Try ${s} in color →</a>`
         }).join('')}</div>
         </div>
       </div>`)
@@ -176,7 +183,9 @@ if ($('engrave')) {
   for(const [key,name,metal] of [['honeycomb','Honeycomb cat collar','Gold-tone cat plate'],['paw','Reflective cat collar','Silver-tone cat plate']]){
     products.push({...catOptions[key],name,metal,detail:'Breakaway cat collar',sizes:['one'],ranges:[[20,30]],color:'#e995a6'})
   }
+  const idea=/^#(idea-v1-\d{1,3})$/.exec(location.hash)?.[1]
   const fromNames=restoreIdea($('pet'))
+  const ideaText=fromNames?$('pet').value:null
   const choice = $('styleChoice')
   products.forEach((p,i) => choice.add(new Option(p.name,i)))
   const pickedColor=$('engraveColor'), pickedSize=$('engraveSize')
@@ -214,6 +223,16 @@ if ($('engrave')) {
    $('starryFontNote').hidden = p.key !== 'starry'
    $('order').hidden = false
    const variant=(p.rows || collarOptions[p.key])[color]?.[size]
+   if($('studioRow')){
+    const carry=fromNames&&ideaText===$('pet').value
+    const href=liveLink(p.key,color,size,carry?idea:'')
+    $('studioRow').hidden=!href
+    if(href){
+     $('studioLink').href=href
+     $('studioLink').textContent='Try '+color+(size?' · '+size:'')+' in 3D'
+     $('studioHint').textContent=carry?'Includes your name idea. Your phone stays here.':'Transfers this style and selection only. Enter your text in the preview.'
+    }
+   }
    const params=new URLSearchParams({style:p.key,color})
    if(variant) params.set('size',size)
    $('backToPhoto').href=p.rows?'cat-collar-harness-size-calculator.html':'dog-collar-try-on.html?'+params.toString()
